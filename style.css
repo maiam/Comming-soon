@@ -143,8 +143,8 @@ body.ad-on .ad {
 
 /* Setas de navegação, fixas nas laterais da tela. */
 .nav {
-  position: fixed;
-  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  position: absolute;
+  bottom: 16px;
   z-index: 10;
   width: clamp(52px, 7vw, 88px);
   aspect-ratio: 1;
@@ -199,6 +199,11 @@ body.last-screen .nav-next {
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  opacity: 0; /* só aparece na tela da cena (body.scene-on) */
+}
+
+body.scene-on .game {
+  opacity: 1;
 }
 
 .game canvas {
