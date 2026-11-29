@@ -182,6 +182,12 @@ body.ad-on .ad {
 }
 
 
+/* Na primeira tela, a seta da esquerda fica invisível e sem clique. */
+body.first-screen .nav-prev {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Na última tela, a seta da direita fica invisível e sem clique. */
 body.last-screen .nav-next {
   opacity: 0;
