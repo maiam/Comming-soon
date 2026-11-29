@@ -160,14 +160,54 @@ window.addEventListener("scroll", () => {
 // Cena (depois de 5 s): duas camadas em paralaxe, que se movem sozinhas e também
 // seguem o ponteiro. O fundo (cena) anda devagar; as estrelas, à frente, andam mais.
 const SCENE_DELAY_MS = 5000;
-setTimeout(async () => {
-  document.body.classList.add("scene-on");
-  // Phaser só é carregado aqui, para não pesar na abertura. Com reduced-motion, sem personagens animados.
-  if (!reduceMotion) {
-    const { startCena } = await import("./cena.js");
-    startCena(document.querySelector(".game"));
-  }
+// Telas: 0 = abertura, 1 = cena, 2 = compra. Setas e teclado trocam de tela.
+// Sem navegação do usuário, a troca é automática: cena aos 5 s, compra quando o menino sai.
+const SCREENS = 3;
+const prevBtn = document.querySelector(".nav-prev");
+const nextBtn = document.querySelector(".nav-next");
+let screenIndex = 0;
+let sceneStarted = false;
+
+function startSceneOnce() {
+  if (sceneStarted || reduceMotion) return;
+  sceneStarted = true;
+  // Phaser só é carregado aqui, para não pesar na abertura.
+  import("./cena.js").then(({ startCena }) => startCena(document.querySelector(".game")));
+}
+
+function showScreen(i) {
+  screenIndex = i;
+  document.body.classList.toggle("scene-on", i >= 1);
+  document.body.classList.toggle("ad-on", i >= 2);
+  if (i >= 1) startSceneOnce();
+  prevBtn.disabled = i === 0;
+  nextBtn.disabled = i === SCREENS - 1;
+}
+
+let autoTimer = setTimeout(() => {
+  // Com reduced-motion não há personagens: a tela de compra aparece junto com a cena.
+  showScreen(reduceMotion ? 2 : 1);
 }, SCENE_DELAY_MS);
+
+function navigate(delta) {
+  clearTimeout(autoTimer); // o usuário assumiu o controle
+  const next = Math.min(SCREENS - 1, Math.max(0, screenIndex + delta));
+  if (next !== screenIndex) showScreen(next);
+}
+
+prevBtn.addEventListener("click", () => navigate(-1));
+nextBtn.addEventListener("click", () => navigate(1));
+window.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") navigate(-1);
+  if (event.key === "ArrowRight") navigate(1);
+});
+
+// Menino saiu da cena (cena.js): se a cena está sendo vista, segue para a tela de compra.
+document.addEventListener("cena:menino-saiu", () => {
+  if (screenIndex === 1) showScreen(2);
+});
+
+showScreen(0);
 
 // Fim da sequência da cena (cena.js): para o loop, e a tela fica como está.
 let cenaCongelada = false;
@@ -176,7 +216,10 @@ document.addEventListener("cena:congelar", () => {
 });
 
 function sparkleFrame(time) {
-  if (cenaCongelada) return; // sem próximo frame: estrelas e deriva param
+  // O loop segue sempre, para a abertura voltar a piscar. Só não desenha/anima com a cena
+  // congelada e visível (telas 1 e 2).
+  requestAnimationFrame(sparkleFrame);
+  if (cenaCongelada && screenIndex >= 1) return;
   const seconds = time / 1000;
   lastSeconds = seconds;
   drawSparkles(seconds);
@@ -197,8 +240,6 @@ function sparkleFrame(time) {
     // Abertura: estrelas com o paralaxe leve de rolagem.
     sparkleCanvas.style.transform = `translate3d(0, ${(scrollY * 0.1).toFixed(1)}px, 0)`;
   }
-
-  requestAnimationFrame(sparkleFrame);
 }
 
 // Redimensionar o canvas limpa o desenho. Com reduced-motion, ou com a cena congelada,

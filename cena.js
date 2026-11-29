@@ -10,17 +10,18 @@ import Phaser from "phaser";
 // Posições em fração do quadro (.frame). Valores medidos sobre public/scene.webp
 // (1672 x 941) e public/scene-vertical.webp (1024 x 1536).
 
+// Medidas sobre public/scene.webp (1672 x 941) e public/scene-vertical.webp (1024 x 1536).
 const LAYOUT = {
   horizontal: {
-    moon: { cx: 0.7786, cy: 0.255, r: 0.1076 }, // r é fração da largura
-    path: 0.893, // y do caminho, fração da altura
+    moon: { cx: 0.7947, cy: 0.2519, r: 0.1196 }, // r é fração da largura
+    path: 0.89, // y do chão (topo da grama), fração da altura
     sjH: 0.26, // altura de São Jorge, fração da altura do quadro
     dragH: 0.24,
     boyH: 0.16,
   },
   vertical: {
-    moon: { cx: 0.684, cy: 0.208, r: 0.215 },
-    path: 0.866,
+    moon: { cx: 0.7178, cy: 0.1823, r: 0.2051 },
+    path: 0.845,
     sjH: 0.2,
     dragH: 0.18,
     boyH: 0.12,
@@ -48,7 +49,14 @@ const ASSETS = {
   sj_em_pe: "/sprites/sj_em_pe.png",
   sj_investida: "/sprites/sj_investida.png",
   sj_escudo: "/sprites/sj_escudo.png",
-  dragao_voando: "/sprites/dragao_voando.png",
+  dragao_voar_1: "/sprites/dragao_voar_1.png",
+  dragao_voar_2: "/sprites/dragao_voar_2.png",
+  dragao_voar_3: "/sprites/dragao_voar_3.png",
+  dragao_voar_4: "/sprites/dragao_voar_4.png",
+  dragao_voar_5: "/sprites/dragao_voar_5.png",
+  dragao_voar_6: "/sprites/dragao_voar_6.png",
+  dragao_voar_7: "/sprites/dragao_voar_7.png",
+  dragao_voar_8: "/sprites/dragao_voar_8.png",
   dragao_mordida: "/sprites/dragao_mordida.png",
   dragao_fogo: "/sprites/dragao_fogo.png",
 };
@@ -83,6 +91,12 @@ class CenaScene extends Phaser.Scene {
         frames: [1, 2, 3, 4, 5, 6].map((i) => ({ key: `menino2_sentando_${i}` })),
         frameRate: 5,
         repeat: 0,
+      });
+      this.anims.create({
+        key: "voar",
+        frames: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ key: `dragao_voar_${i}` })),
+        frameRate: 12,
+        repeat: -1,
       });
       this.anims.create({
         key: "levantar2",
@@ -139,13 +153,18 @@ class CenaScene extends Phaser.Scene {
         x: 1.1 * this.W,
         duration: 4200,
         ease: "Linear",
-        onComplete: () => b.destroy(),
+        onComplete: () => {
+          b.destroy();
+          // Menino saiu: a tela de compra aparece (main.js).
+          document.dispatchEvent(new CustomEvent("cena:menino-saiu"));
+        },
       });
     });
   }
 
   // Troca a textura de um personagem mantendo a altura de tela dele.
   swap(obj, key, hFrac) {
+    obj.anims?.stop(); // para a animação de voo antes de trocar a pose
     obj.setTexture(key);
     obj.setScale(this.scaleFor(obj, hFrac));
   }
@@ -177,8 +196,9 @@ class CenaScene extends Phaser.Scene {
 
     // 1,2 s: o dragão voa do céu até a lua.
     this.time.delayedCall(1200, () => {
-      this.dragon = this.add.image(-0.15 * this.W, 0.42 * this.H, "dragao_voando");
+      this.dragon = this.add.sprite(-0.15 * this.W, 0.42 * this.H, "dragao_voar_1");
       this.dragon.setScale(this.scaleFor(this.dragon, L.dragH));
+      this.dragon.play("voar");
       this.tweens.add({
         targets: this.dragon,
         x: moon.x + moon.r * 0.55,
