@@ -191,10 +191,10 @@ function showScreen(i) {
   screenIndex = i;
   document.body.classList.toggle("scene-on", i >= 1);
   document.body.classList.toggle("ad-on", i >= 2);
+  document.body.classList.toggle("last-screen", i === SCREENS - 1);
+  document.body.classList.toggle("first-screen", i === 0);
   if (i >= 1) startSceneOnce();
   if (enteringScene && cenaGame) restartScene();
-  prevBtn.disabled = i === 0;
-  nextBtn.disabled = i === SCREENS - 1;
 }
 
 let autoTimer = setTimeout(() => {

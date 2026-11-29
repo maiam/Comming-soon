@@ -46,7 +46,8 @@ body {
    então as posições percentuais da pílula batem em qualquer largura. */
 .frame {
   position: relative;
-  width: 100%;
+  /* largura limitada pela altura da janela (menos o rodapé), para as setas ficarem visíveis */
+  width: min(100%, 1672px, calc((100dvh - 80px) * 1672 / 941));
   max-width: 1672px;
   aspect-ratio: 1672 / 941;
 }
@@ -143,8 +144,8 @@ body.ad-on .ad {
 
 /* Setas de navegação, fixas nas laterais da tela. */
 .nav {
-  position: fixed;
-  top: 50%;
+  position: absolute;
+  bottom: 16px;
   z-index: 10;
   width: clamp(52px, 7vw, 88px);
   aspect-ratio: 1;
@@ -152,7 +153,6 @@ body.ad-on .ad {
   border: 0;
   background: none;
   cursor: pointer;
-  transform: translateY(-50%);
   transition: transform 0.2s ease, opacity 0.3s ease;
 }
 
@@ -171,8 +171,8 @@ body.ad-on .ad {
   pointer-events: none;
 }
 
-.nav:hover:not(:disabled) {
-  transform: translateY(-50%) scale(1.06);
+.nav:hover {
+  transform: scale(1.06);
 }
 
 .nav:focus-visible {
@@ -181,9 +181,19 @@ body.ad-on .ad {
   border-radius: 999px;
 }
 
-.nav:disabled {
-  opacity: 0.3;
-  cursor: default;
+
+/* Na primeira tela, a seta da esquerda fica invisível e sem clique. */
+body.first-screen .nav-prev {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Na última tela, a seta da direita fica invisível e sem clique. */
+body.last-screen .nav-next {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Camada do Phaser (personagens da cena), acima das estrelas. */
@@ -192,6 +202,11 @@ body.ad-on .ad {
   inset: 0;
   z-index: 2;
   pointer-events: none;
+  opacity: 0; /* só aparece na tela da cena (body.scene-on) */
+}
+
+body.scene-on .game {
+  opacity: 1;
 }
 
 .game canvas {
@@ -268,6 +283,7 @@ body.ad-on .ad {
 @media (orientation: portrait) {
   .frame {
     aspect-ratio: 1024 / 1536;
+    width: min(100%, 560px, calc((100dvh - 80px) * 1024 / 1536));
     max-width: 560px;
   }
 
