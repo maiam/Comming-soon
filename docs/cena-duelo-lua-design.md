@@ -88,3 +88,13 @@ Depois da aprovação deste documento: recorte das poses (PNG transparente), med
 2. O dragão voa até a lua.
 3. São Jorge aparece na lua e luta com o dragão: investida, mordida, fogo, escudo.
 4. O dragão é vencido e enrola-se sobre São Jorge, que está sentado. Essa é a pose final, e a cena congela.
+
+## Versão atual (substitui a anterior)
+
+1. Início: o menino anda pelo caminho (prancha 16), para no meio, senta e olha para a lua.
+2. O dragão voa até a lua. São Jorge aparece e luta com o dragão: investida, mordida, fogo, escudo.
+3. O dragão é vencido. Faísca dourada, e os dois somem. Fica só a lua.
+4. O menino se levanta e sai andando pela direita.
+5. A cena congela, só com a lua. Duração total: cerca de 15 segundos.
+
+Pendente: a tela "Garanta seu exemplar" (versões vertical e horizontal), que entra quando o menino sai, com botão para https://www.record.com.br/products/o-cavaleiro-da-lua. Aguarda os arquivos das imagens.
