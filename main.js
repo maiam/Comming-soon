@@ -167,19 +167,32 @@ const prevBtn = document.querySelector(".nav-prev");
 const nextBtn = document.querySelector(".nav-next");
 let screenIndex = 0;
 let sceneStarted = false;
+let cenaGame = null; // jogo Phaser da cena, quando criado
+let userNavigated = false; // true depois que o usuário usa as setas ou o teclado
 
 function startSceneOnce() {
   if (sceneStarted || reduceMotion) return;
   sceneStarted = true;
   // Phaser só é carregado aqui, para não pesar na abertura.
-  import("./cena.js").then(({ startCena }) => startCena(document.querySelector(".game")));
+  import("./cena.js").then(({ startCena }) => {
+    cenaGame = startCena(document.querySelector(".game"));
+  });
+}
+
+// Entrar na cena pelas setas recomeça a sequência do início.
+function restartScene() {
+  cenaCongelada = false;
+  cenaGame.registry.set("congelada", false);
+  cenaGame.scene.getScene("cena")?.scene.restart();
 }
 
 function showScreen(i) {
+  const enteringScene = i === 1 && screenIndex !== 1;
   screenIndex = i;
   document.body.classList.toggle("scene-on", i >= 1);
   document.body.classList.toggle("ad-on", i >= 2);
   if (i >= 1) startSceneOnce();
+  if (enteringScene && cenaGame) restartScene();
   prevBtn.disabled = i === 0;
   nextBtn.disabled = i === SCREENS - 1;
 }
@@ -191,6 +204,7 @@ let autoTimer = setTimeout(() => {
 
 function navigate(delta) {
   clearTimeout(autoTimer); // o usuário assumiu o controle
+  userNavigated = true;
   const next = Math.min(SCREENS - 1, Math.max(0, screenIndex + delta));
   if (next !== screenIndex) showScreen(next);
 }
@@ -204,7 +218,8 @@ window.addEventListener("keydown", (event) => {
 
 // Menino saiu da cena (cena.js): se a cena está sendo vista, segue para a tela de compra.
 document.addEventListener("cena:menino-saiu", () => {
-  if (screenIndex === 1) showScreen(2);
+  // Se o usuário navegou, a saída do menino não leva sozinha para a tela de compra.
+  if (screenIndex === 1 && !userNavigated) showScreen(2);
 });
 
 showScreen(0);
