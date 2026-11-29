@@ -1,5 +1,8 @@
 import "./style.css";
 
+// Data de lançamento. Trocar aqui quando a data real for definida.
+const LAUNCH_DATE = new Date("12/20/22");
+
 const dayEl = document.querySelector("[data-day]");
 const hourEl = document.querySelector("[data-hour]");
 const minuteEl = document.querySelector("[data-minute]");
@@ -7,10 +10,10 @@ const secondEl = document.querySelector("[data-second]");
 
 function updateElapsedTime() {
   const start = new Date();
-  const end = new Date("12/20/22");
-  const elapsed = end - start;
+  const elapsed = LAUNCH_DATE - start;
 
-  const newDay = Math.round(elapsed / 1000 / 60 / 60 / 24);
+  // Nunca exibe dias negativos quando a data já passou.
+  const newDay = Math.max(0, Math.round(elapsed / 1000 / 60 / 60 / 24));
   const newhour = 24 - new Date().getHours();
   const newMinute = 60 - new Date().getMinutes();
   const newSecond = 60 - new Date().getSeconds();
