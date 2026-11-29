@@ -5,8 +5,6 @@
 ### Adicionado
 - Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
-
-### Adicionado
 - Versão vertical da imagem para celular (`public/hero-vertical.webp`), com posição própria da pílula e contador maior.
 - Celular sem mouse: tocar na pílula mostra o contador por 4 segundos; o toque nas estrelas as acende.
 - Paralaxe leve das estrelas na rolagem (sem efeito enquanto a página não rola).

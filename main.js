@@ -193,19 +193,23 @@ function setPointerFromTouch(touch) {
   const rect = heroEl.getBoundingClientRect();
   pointer = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
 }
+// targetTouches: só os dedos que começaram sobre a imagem, não todos na tela.
 heroEl.addEventListener("touchstart", (event) => {
   clearTimeout(touchReleaseTimer);
-  setPointerFromTouch(event.touches[0]);
+  if (event.targetTouches[0]) setPointerFromTouch(event.targetTouches[0]);
 }, { passive: true });
 heroEl.addEventListener("touchmove", (event) => {
-  setPointerFromTouch(event.touches[0]);
+  if (event.targetTouches[0]) setPointerFromTouch(event.targetTouches[0]);
 }, { passive: true });
-heroEl.addEventListener("touchend", () => {
+// touchcancel (gesto do sistema, zoom ou rolagem nativa) também solta a reação.
+function releaseTouchPointer() {
   clearTimeout(touchReleaseTimer);
   touchReleaseTimer = setTimeout(() => {
     pointer = null;
   }, 700);
-}, { passive: true });
+}
+heroEl.addEventListener("touchend", releaseTouchPointer, { passive: true });
+heroEl.addEventListener("touchcancel", releaseTouchPointer, { passive: true });
 
 // Toque na pílula (sem mouse de precisão): mostra o contador por 4 segundos.
 if (!finePointer) {

@@ -20,8 +20,8 @@
 - **Paralaxe na rolagem:** a camada de estrelas anda a 10% da rolagem. Não aparece hoje, porque a página não rola (ver `docs/decisions.md`).
 - **Estrelas:** 28 estrelas douradas no canvas sobre a imagem, posições fixas em fração da imagem, fora da pílula. Piscam continuamente. Perto do mouse (raio de 120 px) acendem e se afastam até 14 px. Com `reduced-motion`, desenham uma vez e não reagem.
 - **Rastro do cursor:** pontos dourados deixados onde o mouse passou (criados em `main.js`, removidos após 0,8 s, no máximo ~22 por segundo). Só com mouse de precisão; com `prefers-reduced-motion`, desligado.
-- **Sem toque:** em celular o contador não aparece e não há rastro. A pílula mostra só o "EM BREVE" da imagem.
-- **Celular estreito:** a imagem ocupa a largura da tela, então a pílula fica com ~133 px e o contador com ~8 px de fonte. Legível, mas pequeno (ver `docs/NEXT_STEPS.md`).
+- **Rastro em toque:** não há. O rastro só existe com mouse de precisão.
+- **Tamanho em celular:** em tela em pé, a pílula tem ~261 px e o contador ~13 px de fonte. Em tela deitada, a pílula tem ~133 px e o contador ~8 px (ver `docs/NEXT_STEPS.md`).
 
 ## Pendências de dados
 

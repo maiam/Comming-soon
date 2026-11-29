@@ -62,7 +62,7 @@
 
 **Trade-off 2:** em celular estreito a pílula fica pequena (ver `docs/NEXT_STEPS.md`).
 
-**Acesso:** o contador só aparece com `(hover: hover) and (pointer: fine)`. Em toque, o "EM BREVE" da imagem continua aparecendo.
+**Acesso (superada):** esta nota vale só para a versão anterior ao celular. Com mouse, o contador aparece no hover. Em toque, aparece por 4 segundos ao tocar na pílula (ver "Celular sem mouse" acima).
 
 ## Celular sem mouse: toque e vida automática
 

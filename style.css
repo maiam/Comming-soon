@@ -1,9 +1,9 @@
 /*
   Layout: a imagem do cavaleiro é o conteúdo principal. Ela já traz o título e a
-  pílula "EM BREVE". Por cima da pílula fica um rótulo de contador que só aparece
-  ao passar o mouse.
-  Posição e tamanho da pílula são percentuais da imagem (1672 x 941), então o
-  contador acompanha a imagem em qualquer largura.
+  pílula "EM BREVE". Por cima da pílula fica um rótulo de contador: com mouse,
+  aparece no hover; em toque, aparece ao tocar na pílula (classe .show, via main.js).
+  Posição e tamanho da pílula são percentuais da imagem. Há duas imagens: a
+  horizontal (1672 x 941) e a vertical para tela em pé (1024 x 1536).
   Tipografia: Unbounded para o contador; Manrope para o rodapé.
 */
 
