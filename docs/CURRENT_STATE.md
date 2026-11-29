@@ -46,3 +46,4 @@
 
 - Imagens da cena: `public/scene.webp` (1672 x 941) e `public/scene-vertical.webp` (1024 x 1536).
 - Lua e chão medidos nas novas imagens: horizontal `cx 0.7947, cy 0.2519, r 0.1196, chão 0.89`; vertical `cx 0.7178, cy 0.1823, r 0.2051, chão 0.845` (em `cena.js`).
+- Dragão voa até a lua com o ciclo de 8 frames da prancha 21. A animação para quando o dragão recebe uma pose de luta.

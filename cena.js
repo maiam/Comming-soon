@@ -49,7 +49,14 @@ const ASSETS = {
   sj_em_pe: "/sprites/sj_em_pe.png",
   sj_investida: "/sprites/sj_investida.png",
   sj_escudo: "/sprites/sj_escudo.png",
-  dragao_voando: "/sprites/dragao_voando.png",
+  dragao_voar_1: "/sprites/dragao_voar_1.png",
+  dragao_voar_2: "/sprites/dragao_voar_2.png",
+  dragao_voar_3: "/sprites/dragao_voar_3.png",
+  dragao_voar_4: "/sprites/dragao_voar_4.png",
+  dragao_voar_5: "/sprites/dragao_voar_5.png",
+  dragao_voar_6: "/sprites/dragao_voar_6.png",
+  dragao_voar_7: "/sprites/dragao_voar_7.png",
+  dragao_voar_8: "/sprites/dragao_voar_8.png",
   dragao_mordida: "/sprites/dragao_mordida.png",
   dragao_fogo: "/sprites/dragao_fogo.png",
 };
@@ -84,6 +91,12 @@ class CenaScene extends Phaser.Scene {
         frames: [1, 2, 3, 4, 5, 6].map((i) => ({ key: `menino2_sentando_${i}` })),
         frameRate: 5,
         repeat: 0,
+      });
+      this.anims.create({
+        key: "voar",
+        frames: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ key: `dragao_voar_${i}` })),
+        frameRate: 12,
+        repeat: -1,
       });
       this.anims.create({
         key: "levantar2",
@@ -151,6 +164,7 @@ class CenaScene extends Phaser.Scene {
 
   // Troca a textura de um personagem mantendo a altura de tela dele.
   swap(obj, key, hFrac) {
+    obj.anims?.stop(); // para a animação de voo antes de trocar a pose
     obj.setTexture(key);
     obj.setScale(this.scaleFor(obj, hFrac));
   }
@@ -182,8 +196,9 @@ class CenaScene extends Phaser.Scene {
 
     // 1,2 s: o dragão voa do céu até a lua.
     this.time.delayedCall(1200, () => {
-      this.dragon = this.add.image(-0.15 * this.W, 0.42 * this.H, "dragao_voando");
+      this.dragon = this.add.sprite(-0.15 * this.W, 0.42 * this.H, "dragao_voar_1");
       this.dragon.setScale(this.scaleFor(this.dragon, L.dragH));
+      this.dragon.play("voar");
       this.tweens.add({
         targets: this.dragon,
         x: moon.x + moon.r * 0.55,
