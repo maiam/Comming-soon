@@ -4,7 +4,7 @@
 
 1. **Data de lançamento real.** Hoje a data é provisória (fim do ano). Quando definida, substituir o corpo de `getTargetDate()` em `main.js`.
 2. ~~Horas, minutos e segundos~~: resolvido. Todos os campos contam até o mesmo alvo.
-3. **`dist/`:** manter versionado ou remover do git e deixar o Vercel construir a partir do código-fonte.
+3. **Vercel:** confirmar que o deploy constrói a partir do código-fonte, já que `dist/` saiu do git.
 
 ## Dívida técnica
 

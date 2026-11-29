@@ -49,7 +49,7 @@ Site estático de uma página. `index.html` carrega `main.js` como módulo; `mai
 ├── main.js         # contador
 ├── style.css       # estilos
 ├── public/         # favicon
-├── dist/           # build gerado pelo Vite (versionado)
+├── dist/           # build gerado pelo Vite (ignorado pelo git)
 └── docs/           # documentação
 ```
 

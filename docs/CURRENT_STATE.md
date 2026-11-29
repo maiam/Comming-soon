@@ -6,7 +6,7 @@
 - `index.html`: imagem `public/hero.webp` (título, personagem e pílula "EM BREVE" já estão na imagem) e um rótulo sobre a pílula com o contador. Rodapé com `@maiamapps`. Carrega Manrope e Unbounded do Google Fonts.
 - `style.css`: posição da pílula em percentual da imagem (1672 x 941), rótulo com fundo sólido que cobre o "EM BREVE" original, e rastro do cursor.
 - `public/hero.webp`: imagem de lançamento enviada pelo cliente (130 KB).
-- `dist/`: build do Vite, versionado no git. **Não foi regenerado** após as mudanças em `main.js`.
+- `dist/`: build do Vite, gerado localmente e ignorado pelo git. Não é versionado.
 - Documentação técnica gerada pelo plugin Make Documentation: `README.md`, `docs/architecture.md`, `docs/structure.md`, `docs/installation.md`, `docs/decisions.md`.
 
 ## Comportamento conhecido

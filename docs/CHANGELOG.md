@@ -6,6 +6,10 @@
 - Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
 
+### Removido
+- `dist/` deixa de ser versionado e passa a ser ignorado pelo `.gitignore`. Era build defasado do código.
+- `javascript.svg`, arquivo não referenciado.
+
 ### Alterado
 - Página passa a usar a imagem de lançamento `public/hero.webp` como layout. O contador aparece ao passar o mouse sobre a pílula "EM BREVE" da imagem e volta o texto original ao sair (`index.html`, `style.css`, `main.js`).
 - Removidos o painel de contador de quatro campos, o chip, a frase escondida e o título em HTML, substituídos pela imagem. O rastro do cursor passa a ser dourado.

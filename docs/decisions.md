@@ -78,7 +78,17 @@
 
 **Acessibilidade:** a frase fica com `visibility: hidden` enquanto oculta, então leitores de tela não a leem. Não há `aria-live`, porque nada anuncia mudança de texto.
 
-## `dist/` versionado no git
+## `dist/` fora do git
+
+> **Substituída:** antes, `dist/` era versionado. Foi removido, e agora é ignorado pelo `.gitignore`.
+
+**Decisão:** `dist/` não é versionado. O build é gerado localmente com `npm run build`.
+
+**Motivo:** o `dist/` versionado ficava defasado em relação ao código-fonte e podia mostrar uma versão antiga da página. Isso já tinha acontecido.
+
+**Consequência:** o deploy precisa construir a partir do código-fonte. Confirmar na Vercel (ver `docs/NEXT_STEPS.md`).
+
+## `dist/` versionado no git (histórico)
 
 **Decisão:** manter o build no repositório, sem entrada no `.gitignore`.
 
