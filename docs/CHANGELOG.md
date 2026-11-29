@@ -3,6 +3,8 @@
 ## Não publicado
 
 ### Alterado
+- Removidos o header com texto e telefone de placeholder e o título "Novo website está a caminho!". O chip agora diz "Comming Soon" (`index.html`, `style.css`).
+- Rodapé alterado para `Copyright: @maiamapps` (`index.html`).
 - Visual redesenhado com estilo liquid glass: painéis de vidro para o contador e o header, tipografia Unbounded e Manrope, acento coral nos segundos (`style.css`, `index.html`).
 - Tema passou de escuro para claro, seguindo a imagem padrão enviada pelo cliente (`public/background.webp`). A foto do Unsplash por hotlink foi removida.
 - Layout de página ajustado para ocupar exatamente a altura da tela, sem faixa extra ao rolar.

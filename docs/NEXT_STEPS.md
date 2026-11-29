@@ -12,5 +12,4 @@
 
 - Trocar `setTimeout` recursivo por cálculo baseado em `Date` com intervalo alinhado ao segundo.
 - Corrigir CSS: `overflow: none` (inválido) e `letter-spacing: 0.1` sem unidade.
-- Trocar o telefone de placeholder e o `href=""` pelos dados reais.
 - Escrever um `README` com instruções de desenvolvimento (`npm install`, `npm run dev`, `npm run build`).

@@ -8,7 +8,7 @@ Site estático de uma única página, sem backend. O código é servido como arq
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `index.html` | Estrutura da página: header com telefone, bloco do contador (4 campos com `data-*`), rodapé. Carrega `main.js` como módulo. |
+| `index.html` | Estrutura da página: chip de título, bloco do contador (4 campos com `data-*`), rodapé. Carrega `main.js` como módulo. |
 | `main.js` | Lógica do contador. Calcula o tempo restante e escreve nos elementos do DOM. |
 | `style.css` | Tema claro com tokens em `:root`. Painéis de vidro via `backdrop-filter`, fundo em camadas sobre `public/background.webp`, animação de entrada única e regras responsivas (560px). Importado por `main.js`, por isso o Vite o incorpora ao build. |
 

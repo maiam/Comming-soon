@@ -3,7 +3,7 @@
 ## Código
 
 - `main.js`: contador em `updateElapsedTime()`, que atualiza o DOM a cada segundo. A data-alvo vem de `getTargetDate()`, que retorna o próximo 1º de janeiro (fim do ano corrente).
-- `index.html`: layout com header (telefone de placeholder), bloco do contador e rodapé. Carrega Manrope e Unbounded do Google Fonts.
+- `index.html`: chip "Comming Soon", bloco do contador e rodapé com `@maiamapps`. Carrega Manrope e Unbounded do Google Fonts.
 - `style.css`: visual liquid glass, tema claro (ver `docs/decisions.md`). Fundo em camadas: `public/background.webp` com véu claro e dois halos. Media query em 560px e `prefers-reduced-motion`.
 - `public/background.webp`: imagem padrão do fundo, enviada pelo cliente. Sem hotlink externo.
 - `dist/`: build do Vite, versionado no git. **Não foi regenerado** após as mudanças em `main.js`.
@@ -18,5 +18,3 @@
 ## Pendências de dados
 
 - Data de lançamento real: não definida.
-- Telefone no header: `(21) 9999-9999`, placeholder.
-- Link do telefone: `href=""`.

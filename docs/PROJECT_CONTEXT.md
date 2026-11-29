@@ -1,6 +1,6 @@
 # Contexto do projeto
 
-Página "Em breve" de uma única tela: um contador regressivo (dias, horas, minutos, segundos) até a data de lançamento de um novo website.
+Página "Comming Soon" de uma única tela: um contador regressivo (dias, horas, minutos, segundos) até a data de lançamento de um novo website.
 
 - **Tipo:** site estático, sem backend, sem framework.
 - **Stack:** HTML, CSS e JavaScript puro, empacotado com Vite 3.

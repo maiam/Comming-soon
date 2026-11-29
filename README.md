@@ -1,6 +1,6 @@
 # Comming-soon
 
-Página "Em breve" de uma única tela, com contador regressivo (dias, horas, minutos e segundos) até a data de lançamento de um novo website.
+Página "Comming Soon" de uma única tela, com contador regressivo (dias, horas, minutos e segundos) até a data de lançamento de um novo website.
 
 ## 📚 Documentação
 | | |
