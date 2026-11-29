@@ -160,11 +160,23 @@ window.addEventListener("scroll", () => {
 // Cena (depois de 5 s): duas camadas em paralaxe, que se movem sozinhas e também
 // seguem o ponteiro. O fundo (cena) anda devagar; as estrelas, à frente, andam mais.
 const SCENE_DELAY_MS = 5000;
-setTimeout(() => {
+setTimeout(async () => {
   document.body.classList.add("scene-on");
+  // Phaser só é carregado aqui, para não pesar na abertura. Com reduced-motion, sem personagens animados.
+  if (!reduceMotion) {
+    const { startCena } = await import("./cena.js");
+    startCena(document.querySelector(".game"));
+  }
 }, SCENE_DELAY_MS);
 
+// Fim da sequência da cena (cena.js): para o loop, e a tela fica como está.
+let cenaCongelada = false;
+document.addEventListener("cena:congelar", () => {
+  cenaCongelada = true;
+});
+
 function sparkleFrame(time) {
+  if (cenaCongelada) return; // sem próximo frame: estrelas e deriva param
   const seconds = time / 1000;
   drawSparkles(seconds);
 

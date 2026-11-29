@@ -90,6 +90,20 @@ body.scene-on .hero {
   transition: opacity 1s ease;
 }
 
+/* Camada do Phaser (personagens da cena), acima das estrelas. */
+.game {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Estrelas (canvas) sobre as imagens. Sem eventos: o toque e o mouse são lidos por main.js. */
 .sparkles {
   position: absolute;
