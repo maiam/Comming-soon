@@ -48,6 +48,16 @@
 
 **Trade-off 2:** o vidro depende de um fundo com variação de cor. Se a imagem for trocada por algo uniforme, o efeito perde força e o `body::after` (halos) passa a ser a única variação.
 
+## Efeito de cursor com descoberta (opção C)
+
+**Decisão:** pontos coralinos seguem o mouse, e uma frase escondida aparece ao passar sobre o contador.
+
+**Motivo:** o pedido era que o visitante, ao mexer o mouse, sentisse algo e ficasse curioso. A descoberta dá um motivo para explorar, e o rastro dá resposta imediata ao movimento.
+
+**Desvios do mockup aprovado:** no mockup, a frase aparecia sobre o centro do quadro. Na página ela fica abaixo do contador, para não cobrir os números. A ativação usa hover no contador inteiro, em vez de uma zona central.
+
+**Trade-off:** o efeito depende de mouse. Em toque não há equivalente ainda (ver `docs/NEXT_STEPS.md`).
+
 ## `dist/` versionado no git
 
 **Decisão:** manter o build no repositório, sem entrada no `.gitignore`.

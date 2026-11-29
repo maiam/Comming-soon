@@ -50,4 +50,30 @@ function updateElapsedTime() {
   }, 1000);
 }
 
+// Efeito de cursor: rastro coral que segue o mouse e uma frase escondida
+// que aparece ao passar sobre o contador. Desligado com reduced-motion.
+const clockEl = document.querySelector(".clock");
+const secretEl = document.querySelector("[data-secret]");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let lastTrailAt = 0;
+document.addEventListener("mousemove", (event) => {
+  if (reduceMotion) return;
+
+  // Limita a criação de pontos a ~22 por segundo.
+  const now = Date.now();
+  if (now - lastTrailAt < 45) return;
+  lastTrailAt = now;
+
+  const dot = document.createElement("div");
+  dot.className = "trail-dot";
+  dot.style.left = event.clientX + "px";
+  dot.style.top = event.clientY + "px";
+  dot.addEventListener("animationend", () => dot.remove());
+  document.body.appendChild(dot);
+});
+
+clockEl.addEventListener("mouseenter", () => secretEl.classList.add("visible"));
+clockEl.addEventListener("mouseleave", () => secretEl.classList.remove("visible"));
+
 updateElapsedTime();

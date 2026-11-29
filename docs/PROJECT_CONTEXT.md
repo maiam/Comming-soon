@@ -10,4 +10,4 @@ Página "Comming Soon" de uma única tela: um contador regressivo (dias, horas, 
 
 ## Escopo
 
-Apenas a página de espera. Não há rotas, formulários, autenticação nem dados persistidos. Qualquer funcionalidade além do contador e da mensagem de espera deve ser tratada como nova decisão de produto.
+Apenas a página de espera. Não há rotas, formulários, autenticação nem dados persistidos. A interação é só visual e fica no navegador: rastro do cursor e uma frase escondida ao passar sobre o contador. Qualquer outra funcionalidade é nova decisão de produto.
