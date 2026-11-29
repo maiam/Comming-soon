@@ -22,3 +22,6 @@ node_modules
 *.njsproj
 *.sln
 *.sw?
+
+# Brainstorm visual companion (estado de sessão, pode conter chave de acesso)
+.superpowers/

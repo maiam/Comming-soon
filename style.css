@@ -3,7 +3,7 @@
   vidro fosco, rodapé discreto.
   Paleta: tema claro, derivado da imagem de fundo (lilás e pêssego). Texto em
   azul-noite; acento coral, herdado do ponteiro do relógio original.
-  Tipografia: Unbounded para os números e o título, Manrope para o texto.
+  Tipografia: Unbounded para os números; Manrope para o restante, incluindo o chip de título.
 */
 
 :root {
@@ -237,6 +237,52 @@ a:focus-visible {
   animation-delay: 0.12s;
 }
 
+/* Rastro e descoberta: pontos coralinos são deixados onde o cursor passou (criados
+   por main.js, somem sozinhos). A frase escondida aparece ao passar sobre o contador. */
+.trail-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: trail 0.8s ease-out forwards;
+  z-index: 5;
+}
+
+@keyframes trail {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+/* Revelada por main.js (classe .visible) ao passar sobre .clock. Fica abaixo do contador, no fluxo normal. */
+.secret {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--glass-stroke);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  /* visibility tira a frase da árvore de acessibilidade enquanto está oculta. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+.secret.visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
 /* Telas pequenas */
 @media screen and (max-width: 560px) {
   .clock {
@@ -256,5 +302,9 @@ a:focus-visible {
   .primary-content,
   .clock {
     animation: none;
+  }
+
+  .secret {
+    transition: none;
   }
 }

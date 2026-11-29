@@ -14,6 +14,8 @@
 - **Data provisória:** fim do ano corrente. Ao virar o ano, o alvo avança sozinho, sem edição de código.
 - **Dias, horas, minutos e segundos:** formam um único tempo restante até o alvo, sem valores negativos.
 - **Timer:** `setTimeout` recursivo de 1 segundo, sujeito a acúmulo de atraso.
+- **Efeito de cursor:** pontos coralinos são deixados onde o mouse passou (criados em `main.js`, removidos após 0,8 s, no máximo ~22 por segundo). Ao passar sobre o contador, a frase "Você encontrou algo. Em breve." aparece abaixo dele. Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
+- **Sem toque:** em celular não há `mousemove` nem hover, então nem o rastro nem a frase aparecem.
 
 ## Pendências de dados
 

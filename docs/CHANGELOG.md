@@ -2,6 +2,10 @@
 
 ## Não publicado
 
+### Adicionado
+- Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
+- `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
+
 ### Alterado
 - Removidos o header com texto e telefone de placeholder e o título "Novo website está a caminho!". O chip agora diz "Comming Soon" (`index.html`, `style.css`).
 - Rodapé alterado para `Copyright: @maiamapps` (`index.html`).

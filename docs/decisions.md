@@ -42,11 +42,23 @@
 
 **Revisão:** a versão anterior era escura, com foto do Unsplash por hotlink. Foi substituída pela imagem do cliente, que agora é um asset do próprio repo, sem dependência externa.
 
-**Tipografia:** Unbounded para números e título, Manrope para o texto. Escolhas próprias do projeto, não as famílias padrão de template.
+**Tipografia:** Unbounded para números, Manrope para o texto e o chip de título. Escolhas próprias do projeto, não as famílias padrão de template.
 
 **Trade-off:** o efeito é CSS puro, sem a refração de borda de um filtro SVG (`feDisplacementMap`). Esse filtro não tem suporte consistente em `backdrop-filter`, e a versão CSS é previsível em todos os navegadores. Sem `backdrop-filter`, o vidro cai para uma superfície escura quase opaca, via `@supports`.
 
 **Trade-off 2:** o vidro depende de um fundo com variação de cor. Se a imagem for trocada por algo uniforme, o efeito perde força e o `body::after` (halos) passa a ser a única variação.
+
+## Efeito de cursor com descoberta (opção C)
+
+**Decisão:** pontos coralinos são deixados onde o mouse passa, e uma frase escondida aparece ao passar sobre o contador.
+
+**Motivo:** o pedido era que o visitante, ao mexer o mouse, sentisse algo e ficasse curioso. A descoberta dá um motivo para explorar, e o rastro dá resposta imediata ao movimento.
+
+**Desvios do mockup aprovado:** no mockup, a frase aparecia sobre o centro do quadro. Na página ela fica abaixo do contador, para não cobrir os números. A ativação usa hover no contador inteiro, em vez de uma zona central.
+
+**Trade-off:** o efeito só ativa com `(hover: hover) and (pointer: fine)`. Em toque, nada acontece. Em toque não há equivalente ainda (ver `docs/NEXT_STEPS.md`).
+
+**Acessibilidade:** a frase fica com `visibility: hidden` enquanto oculta, então leitores de tela não a leem. Não há `aria-live`, porque nada anuncia mudança de texto.
 
 ## `dist/` versionado no git
 
