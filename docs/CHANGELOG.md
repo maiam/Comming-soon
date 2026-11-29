@@ -7,6 +7,9 @@
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
 
 ### Adicionado
+- Versão vertical da imagem para celular (`public/hero-vertical.webp`), com posição própria da pílula e contador maior.
+- Celular sem mouse: tocar na pílula mostra o contador por 4 segundos; o toque nas estrelas as acende.
+- Paralaxe leve das estrelas na rolagem (sem efeito enquanto a página não rola).
 - Estrelas no canvas sobre a imagem: piscam continuamente e reagem ao mouse com mouse de precisão. Com `reduced-motion`, desenham uma vez (`index.html`, `style.css`, `main.js`).
 
 ### Removido

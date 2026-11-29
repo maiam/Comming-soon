@@ -49,6 +49,7 @@ body {
   max-width: 1672px;
   aspect-ratio: 1672 / 941;
   container-type: inline-size;
+  overflow: hidden; /* a camada de estrelas faz paralaxe e não pode vazar */
 }
 
 .hero img {
@@ -105,11 +106,36 @@ body {
   color: #fff;
 }
 
-/* Só com mouse de precisão: em toque o "EM BREVE" da imagem continua aparecendo. */
+/* Só com mouse de precisão: passar o mouse mostra o contador. */
 @media (hover: hover) and (pointer: fine) {
   .hero-pill:hover .face {
     opacity: 1;
     visibility: visible;
+  }
+}
+
+/* Toque (sem mouse): main.js adiciona .show por alguns segundos após o toque na pílula. */
+.hero-pill.show .face {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Vertical (celular em pé): imagem 1024 x 1536, pílula em outra posição e contador maior. */
+@media (orientation: portrait) {
+  .hero {
+    aspect-ratio: 1024 / 1536;
+    max-width: 560px;
+  }
+
+  .hero-pill {
+    left: 16.41%;
+    top: 53.78%;
+    width: 67.38%;
+    height: 7.81%;
+  }
+
+  .countdown {
+    font-size: 3.4cqw;
   }
 }
 

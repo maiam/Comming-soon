@@ -64,6 +64,16 @@
 
 **Acesso:** o contador só aparece com `(hover: hover) and (pointer: fine)`. Em toque, o "EM BREVE" da imagem continua aparecendo.
 
+## Celular sem mouse: toque e vida automática
+
+**Decisão (aprovada):** em celular, (A) as estrelas piscam o tempo todo, reagem ao toque e têm paralaxe leve na rolagem; (B) tocar na pílula mostra o contador por 4 segundos e depois volta o "EM BREVE". A inclinação do aparelho (C) ficou de fora.
+
+**Vertical:** `public/hero-vertical.webp` (1024 x 1536) é usada em telas em pé, via `<picture>`. A pílula tem posição própria nessa imagem (`left 16.41%`, `top 53.78%`, `width 67.38%`, `height 7.81%`), e o contador fica maior.
+
+**Motivo:** celular não tem hover. Toque e movimento automático funcionam sem pedir permissão, e não dependem de sensores.
+
+**Trade-off:** a rolagem não existe hoje. A composição cabe na tela em 360, 390 e 430 px de largura, então o paralaxe por rolagem está no código, mas não aparece até a página ter mais conteúdo.
+
 ## Interatividade em duas etapas: estrelas agora, cutout depois
 
 **Decisão:** primeiro (A), estrelas e brilhos no canvas sobre a imagem atual, que reagem ao mouse. Depois (B), cutout 2D por camadas: menino, capa, dragão, lua e nuvens animados em paralaxe.

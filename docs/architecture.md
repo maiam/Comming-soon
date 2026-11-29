@@ -8,7 +8,7 @@ Site estático de uma única página, sem backend. O código é servido como arq
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `index.html` | Imagem `public/hero.webp`, um `<canvas class="sparkles">` com as estrelas, e, por cima da pílula "EM BREVE", o rótulo `.hero-pill` com `[data-countdown]`. Rodapé. Carrega `main.js` como módulo. |
+| `index.html` | `<picture>` com `public/hero-vertical.webp` para tela em pé e `public/hero.webp` para tela deitada, um `<canvas class="sparkles">` com as estrelas, e, por cima da pílula "EM BREVE", o rótulo `.hero-pill` com `[data-countdown]`. Rodapé. Carrega `main.js` como módulo. |
 | `main.js` | Lógica do contador (`updateCountdown()` escreve em `[data-countdown]`), o rastro do cursor (só com mouse de precisão) e as estrelas no canvas (piscam sempre; reagem ao mouse só com mouse de precisão; com `reduced-motion`, desenham uma vez). |
 | `style.css` | Posição da pílula em percentual da imagem (`.hero-pill`), rótulo sólido que cobre o texto original (`.face`), revelação por hover, rastro. Importado por `main.js`, por isso o Vite o incorpora ao build. |
 

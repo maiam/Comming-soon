@@ -59,8 +59,20 @@ const sparkleCanvas = document.querySelector(".sparkles");
 const sctx = sparkleCanvas.getContext("2d");
 const REACT_RADIUS = 120;
 const STAR_COUNT = 28;
-// Caixa da pílula em fração da imagem: não colocar estrelas ali, para não ficar atrás do rótulo.
-const PILL_BOX = { x0: 0.19, x1: 0.56, y0: 0.44, y1: 0.6 };
+// Caixa da pílula em fração da imagem, medida do elemento (muda entre horizontal e vertical).
+// Não colocar estrelas ali, para não ficar atrás do rótulo.
+const pillEl = document.querySelector(".hero-pill");
+function measurePillBox() {
+  const h = heroEl.getBoundingClientRect();
+  const p = pillEl.getBoundingClientRect();
+  return {
+    x0: (p.left - h.left) / h.width,
+    x1: (p.right - h.left) / h.width,
+    y0: (p.top - h.top) / h.height,
+    y1: (p.bottom - h.top) / h.height,
+  };
+}
+const PILL_BOX = measurePillBox();
 
 const stars = [];
 while (stars.length < STAR_COUNT) {
@@ -136,8 +148,15 @@ function drawSparkles(seconds) {
   }
 }
 
+// Paralaxe leve: a camada de estrelas anda mais devagar que a imagem ao rolar.
+let scrollY = window.scrollY;
+window.addEventListener("scroll", () => {
+  scrollY = window.scrollY;
+}, { passive: true });
+
 function sparkleFrame(time) {
   drawSparkles(time / 1000);
+  sparkleCanvas.style.transform = `translate3d(0, ${scrollY * 0.1}px, 0)`;
   requestAnimationFrame(sparkleFrame);
 }
 
@@ -164,5 +183,36 @@ if (finePointer) {
   });
   window.addEventListener("mouseout", (event) => {
     if (!event.relatedTarget) pointer = null;
+  });
+}
+
+// Toque: sem mouse, o dedo na imagem faz o mesmo que o cursor nas estrelas.
+// A reação some 0,7 s depois de soltar o dedo.
+let touchReleaseTimer = null;
+function setPointerFromTouch(touch) {
+  const rect = heroEl.getBoundingClientRect();
+  pointer = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+}
+heroEl.addEventListener("touchstart", (event) => {
+  clearTimeout(touchReleaseTimer);
+  setPointerFromTouch(event.touches[0]);
+}, { passive: true });
+heroEl.addEventListener("touchmove", (event) => {
+  setPointerFromTouch(event.touches[0]);
+}, { passive: true });
+heroEl.addEventListener("touchend", () => {
+  clearTimeout(touchReleaseTimer);
+  touchReleaseTimer = setTimeout(() => {
+    pointer = null;
+  }, 700);
+}, { passive: true });
+
+// Toque na pílula (sem mouse de precisão): mostra o contador por 4 segundos.
+if (!finePointer) {
+  let showTimer = null;
+  pillEl.addEventListener("click", () => {
+    pillEl.classList.add("show");
+    clearTimeout(showTimer);
+    showTimer = setTimeout(() => pillEl.classList.remove("show"), 4000);
   });
 }
