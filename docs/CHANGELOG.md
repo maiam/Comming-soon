@@ -3,7 +3,7 @@
 ## Não publicado
 
 ### Adicionado
-- Efeito de cursor: rastro coral que segue o mouse e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Desligado com `prefers-reduced-motion`.
+- Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
 
 ### Alterado

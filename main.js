@@ -1,7 +1,7 @@
 import "./style.css";
 
-// Data provisória: fim do ano corrente. Sempre aponta para a meia-noite de 31/12,
-// ou seja, o próximo 1º de janeiro. Trocar esta função quando a data real for definida.
+// Data provisória: fim do ano corrente. Sempre aponta para a meia-noite que encerra 31/12
+// (00:00 de 1º de janeiro). Trocar esta função quando a data real for definida.
 function getTargetDate(now) {
   return new Date(now.getFullYear() + 1, 0, 1);
 }
@@ -50,17 +50,22 @@ function updateElapsedTime() {
   }, 1000);
 }
 
-// Efeito de cursor: rastro coral que segue o mouse e uma frase escondida
-// que aparece ao passar sobre o contador. Desligado com reduced-motion.
+// Efeito de cursor: pontos coralinos deixados onde o mouse passou, e uma frase
+// escondida que aparece ao passar sobre o contador.
+// Depende de .clock, [data-secret] (index.html) e da classe .visible (style.css).
+// Com prefers-reduced-motion, o rastro é desligado; a frase continua aparecendo, sem transição.
 const clockEl = document.querySelector(".clock");
 const secretEl = document.querySelector("[data-secret]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Só dispositivos com mouse de precisão. Em toque, o navegador emite eventos de
+// mouse de compatibilidade no clique, o que deixaria a frase presa após um toque.
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 let lastTrailAt = 0;
 document.addEventListener("mousemove", (event) => {
-  if (reduceMotion) return;
+  if (!finePointer || reduceMotion) return;
 
-  // Limita a criação de pontos a ~22 por segundo.
+  // Intervalo mínimo de 45 ms entre pontos: no máximo ~22 por segundo.
   const now = Date.now();
   if (now - lastTrailAt < 45) return;
   lastTrailAt = now;
@@ -73,7 +78,9 @@ document.addEventListener("mousemove", (event) => {
   document.body.appendChild(dot);
 });
 
-clockEl.addEventListener("mouseenter", () => secretEl.classList.add("visible"));
-clockEl.addEventListener("mouseleave", () => secretEl.classList.remove("visible"));
+if (finePointer) {
+  clockEl.addEventListener("mouseenter", () => secretEl.classList.add("visible"));
+  clockEl.addEventListener("mouseleave", () => secretEl.classList.remove("visible"));
+}
 
 updateElapsedTime();
