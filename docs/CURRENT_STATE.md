@@ -54,3 +54,4 @@
 - Sem navegação, a troca é automática: cena aos 5 s; compra quando o menino sai. Ao navegar, a troca automática é cancelada.
 - Com `reduced-motion`, a compra aparece junto com a cena, sem Phaser.
 - Setas: `public/nav-prev.png` e `public/nav-next.png`.
+- Entrar na cena pelas setas recomeça a sequência do início. Depois de uma navegação manual, a saída do menino não leva sozinha para a tela de compra.
