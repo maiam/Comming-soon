@@ -46,7 +46,8 @@ body {
    então as posições percentuais da pílula batem em qualquer largura. */
 .frame {
   position: relative;
-  width: 100%;
+  /* largura limitada pela altura da janela (menos o rodapé), para as setas ficarem visíveis */
+  width: min(100%, 1672px, calc((100dvh - 80px) * 1672 / 941));
   max-width: 1672px;
   aspect-ratio: 1672 / 941;
 }
@@ -184,12 +185,14 @@ body.ad-on .ad {
 /* Na primeira tela, a seta da esquerda fica invisível e sem clique. */
 body.first-screen .nav-prev {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
 /* Na última tela, a seta da direita fica invisível e sem clique. */
 body.last-screen .nav-next {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -280,6 +283,7 @@ body.scene-on .game {
 @media (orientation: portrait) {
   .frame {
     aspect-ratio: 1024 / 1536;
+    width: min(100%, 560px, calc((100dvh - 80px) * 1024 / 1536));
     max-width: 560px;
   }
 
