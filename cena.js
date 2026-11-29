@@ -2,7 +2,7 @@ import Phaser from "phaser";
 
 // Cena do duelo na lua, com Phaser. Carregada só depois dos 5 s (ver main.js).
 // Fundo = a imagem da cena (já no HTML). Aqui ficam os personagens recortados.
-// Sequência: adesivos andam pelo caminho, o dragão voa até a lua, São Jorge aparece,
+// Sequência: o menino anda pelo caminho e senta, o dragão voa até a lua, São Jorge aparece,
 // luta, o dragão é vencido e a cena congela no fim.
 // Posições em fração do quadro (.frame). Valores medidos sobre public/scene.webp
 // (1672 x 941) e public/scene-vertical.webp (1024 x 1536).
@@ -238,6 +238,10 @@ class CenaScene extends Phaser.Scene {
     this.sj = this.add.image(0, 0, "sj_sentado");
     this.dragon = this.add.image(0, 0, "dragao_enrolado");
     this.placeFinal(this.sj, this.dragon);
+    // O menino fica sentado e olhando para cima, na mesma escala da caminhada.
+    const ref = this.textures.get("menino_andando_1").getSourceImage().height;
+    const boy = this.add.image(0.5 * this.W, this.L.path * this.H, "menino_olhando_6").setOrigin(0.5, 1);
+    boy.setScale((this.L.stickerH * this.H) / ref);
     this.game.registry.set("congelada", true);
     document.dispatchEvent(new CustomEvent("cena:congelar"));
   }
