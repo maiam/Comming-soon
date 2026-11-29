@@ -181,10 +181,6 @@ body.ad-on .ad {
   border-radius: 999px;
 }
 
-.nav:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
 
 /* Camada do Phaser (personagens da cena), acima das estrelas. */
 .game {

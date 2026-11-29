@@ -193,8 +193,6 @@ function showScreen(i) {
   document.body.classList.toggle("ad-on", i >= 2);
   if (i >= 1) startSceneOnce();
   if (enteringScene && cenaGame) restartScene();
-  prevBtn.disabled = i === 0;
-  nextBtn.disabled = i === SCREENS - 1;
 }
 
 let autoTimer = setTimeout(() => {
