@@ -216,7 +216,10 @@ document.addEventListener("cena:congelar", () => {
 });
 
 function sparkleFrame(time) {
-  if (cenaCongelada) return; // sem próximo frame: estrelas e deriva param
+  // O loop segue sempre, para a abertura voltar a piscar. Só não desenha/anima com a cena
+  // congelada e visível (telas 1 e 2).
+  requestAnimationFrame(sparkleFrame);
+  if (cenaCongelada && screenIndex >= 1) return;
   const seconds = time / 1000;
   lastSeconds = seconds;
   drawSparkles(seconds);
@@ -237,8 +240,6 @@ function sparkleFrame(time) {
     // Abertura: estrelas com o paralaxe leve de rolagem.
     sparkleCanvas.style.transform = `translate3d(0, ${(scrollY * 0.1).toFixed(1)}px, 0)`;
   }
-
-  requestAnimationFrame(sparkleFrame);
 }
 
 // Redimensionar o canvas limpa o desenho. Com reduced-motion, ou com a cena congelada,
