@@ -4,7 +4,8 @@
 
 - `main.js`: contador em `updateElapsedTime()`, que atualiza o DOM a cada segundo. A data-alvo vem de `getTargetDate()`, que retorna o próximo 1º de janeiro (fim do ano corrente).
 - `index.html`: layout com header (telefone de placeholder), bloco do contador e rodapé. Carrega Manrope e Unbounded do Google Fonts.
-- `style.css`: visual liquid glass (ver `docs/decisions.md`). Fundo em camadas: foto do Unsplash, véu escuro e dois halos coloridos. Media query em 560px e `prefers-reduced-motion`.
+- `style.css`: visual liquid glass, tema claro (ver `docs/decisions.md`). Fundo em camadas: `public/background.webp` com véu claro e dois halos. Media query em 560px e `prefers-reduced-motion`.
+- `public/background.webp`: imagem padrão do fundo, enviada pelo cliente. Sem hotlink externo.
 - `dist/`: build do Vite, versionado no git. **Não foi regenerado** após as mudanças em `main.js`.
 - Documentação técnica gerada pelo plugin Make Documentation: `README.md`, `docs/architecture.md`, `docs/structure.md`, `docs/installation.md`, `docs/decisions.md`.
 

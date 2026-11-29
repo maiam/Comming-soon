@@ -3,7 +3,9 @@
 ## Não publicado
 
 ### Alterado
-- Visual redesenhado com estilo liquid glass: tema escuro único, painéis de vidro para o contador e o header, tipografia Unbounded e Manrope, acento coral nos segundos (`style.css`, `index.html`).
+- Visual redesenhado com estilo liquid glass: painéis de vidro para o contador e o header, tipografia Unbounded e Manrope, acento coral nos segundos (`style.css`, `index.html`).
+- Tema passou de escuro para claro, seguindo a imagem padrão enviada pelo cliente (`public/background.webp`). A foto do Unsplash por hotlink foi removida.
+- Layout de página ajustado para ocupar exatamente a altura da tela, sem faixa extra ao rolar.
 - Chip "EM BREVE" trocado por "Em breve", sem caixa-alta (`index.html`).
 - Animação de entrada única na primeira carga, desativada com `prefers-reduced-motion`.
 - Contador passa a usar data provisória de fim de ano, calculada por `getTargetDate()`. Dias, horas, minutos e segundos contam até o mesmo alvo (`main.js`).

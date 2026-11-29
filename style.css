@@ -1,29 +1,28 @@
 /*
   Layout: uma coluna centrada. Header como cápsula de vidro no topo, contador
-  como quatro painéis de vidro, rodapé discreto.
-  Paleta: base quase preta com coral como acento (herdado do ponteiro do relógio
-  original). O vidro só se destaca sobre fundo com contraste, por isso a foto e
-  dois halos coloridos ficam atrás dos painéis.
+  como quatro painéis de vidro fosco, rodapé discreto.
+  Paleta: tema claro, derivado da imagem de fundo (lilás e pêssego). Texto em
+  azul-noite; acento coral, herdado do ponteiro do relógio original.
   Tipografia: Unbounded para os números e o título, Manrope para o texto.
 */
 
 :root {
-  --ink: #0c0e13;
-  --text: #f5f6fa;
-  --muted: rgba(245, 246, 250, 0.66);
-  --accent: #ff6b4a;
+  --ink: #f4f3fb;
+  --text: #1d2140;
+  --muted: rgba(29, 33, 64, 0.68);
+  --accent: #e0442a;
 
-  --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05));
-  --glass-stroke: rgba(255, 255, 255, 0.3);
+  --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+  --glass-stroke: rgba(255, 255, 255, 0.75);
   --glass-shadow:
-    0 24px 60px -24px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 60px -28px rgba(60, 60, 130, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 
   --font-display: "Unbounded", "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  color-scheme: dark;
+  color-scheme: light;
   font-family: var(--font-body);
   line-height: 1.5;
   color: var(--text);
@@ -41,6 +40,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--ink);
   font-size: 16px;
   overflow-x: hidden;
@@ -49,8 +50,8 @@ body {
   isolation: isolate;
 }
 
-/* Fundo em camadas: foto (quando carrega), véu escuro e halos que dão
-   ao vidro algo para refratar e refletir. */
+/* Fundo padrão: public/background.webp, com um leve véu claro para
+   manter o contraste do texto. */
 body::before,
 body::after {
   content: "";
@@ -62,16 +63,16 @@ body::after {
 
 body::before {
   background:
-    linear-gradient(180deg, rgba(12, 14, 19, 0.35), rgba(12, 14, 19, 0.85)),
-    url("https://images.unsplash.com/photo-1664574654578-d5a6a4f447bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80")
-      center / cover no-repeat;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.2)),
+    url("/background.webp") center / cover no-repeat;
 }
 
+/* Halos suaves por cima da imagem, para o vidro ter variação de cor. */
 body::after {
   background:
-    radial-gradient(40vmax 40vmax at 15% 20%, rgba(255, 107, 74, 0.35), transparent 70%),
-    radial-gradient(45vmax 45vmax at 90% 75%, rgba(96, 165, 250, 0.3), transparent 70%);
-  filter: blur(20px);
+    radial-gradient(40vmax 40vmax at 85% 15%, rgba(255, 200, 170, 0.35), transparent 70%),
+    radial-gradient(45vmax 45vmax at 10% 90%, rgba(170, 190, 255, 0.3), transparent 70%);
+  filter: blur(24px);
 }
 
 h1 {
@@ -119,7 +120,7 @@ a:focus-visible {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nav-header,
   .clock > div {
-    background: rgba(24, 27, 35, 0.92);
+    background: rgba(255, 255, 255, 0.92);
   }
 }
 
@@ -157,9 +158,8 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  flex: 1;
   gap: clamp(32px, 6vh, 56px);
-  min-height: calc(100vh - 120px);
-  min-height: calc(100dvh - 120px);
   padding-block: clamp(24px, 6vh, 64px);
   padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
 }
@@ -179,7 +179,7 @@ a:focus-visible {
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--glass-stroke);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.45);
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 600;
