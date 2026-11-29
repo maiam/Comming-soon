@@ -34,6 +34,18 @@
 
 **Trade-off:** a regra é provisória. Quando a data real for definida, `getTargetDate()` deve ser substituída, e o comportamento anual deixa de valer.
 
+## Visual liquid glass em tema escuro único
+
+**Decisão:** painéis de vidro (`backdrop-filter` com blur e saturação, borda clara, brilho interno) sobre um fundo escuro com halos coloridos. Sem tema claro.
+
+**Motivo:** vidro só se lê sobre fundo com contraste. Um fundo claro ou uniforme deixa o efeito invisível. Os halos dão ao vidro algo para refratar. O acento coral vem do ponteiro do relógio original e fica só nos segundos.
+
+**Tipografia:** Unbounded para números e título, Manrope para o texto. Escolhas próprias do projeto, não as famílias padrão de template.
+
+**Trade-off:** o efeito é CSS puro, sem a refração de borda de um filtro SVG (`feDisplacementMap`). Esse filtro não tem suporte consistente em `backdrop-filter`, e a versão CSS é previsível em todos os navegadores. Sem `backdrop-filter`, o vidro cai para uma superfície escura quase opaca, via `@supports`.
+
+**Trade-off 2:** a foto do Unsplash segue como hotlink. Quando ela não carrega, a página continua legível, mas o vidro perde parte do efeito.
+
 ## `dist/` versionado no git
 
 **Decisão:** manter o build no repositório, sem entrada no `.gitignore`.

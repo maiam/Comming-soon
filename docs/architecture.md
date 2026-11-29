@@ -10,7 +10,7 @@ Site estático de uma única página, sem backend. O código é servido como arq
 |---|---|
 | `index.html` | Estrutura da página: header com telefone, bloco do contador (4 campos com `data-*`), rodapé. Carrega `main.js` como módulo. |
 | `main.js` | Lógica do contador. Calcula o tempo restante e escreve nos elementos do DOM. |
-| `style.css` | Estilos, incluindo o efeito de vidro do contador e as regras responsivas (680px e 400px). Importado por `main.js`, por isso o Vite o incorpora ao build. |
+| `style.css` | Tema escuro único com tokens em `:root`. Painéis de vidro via `backdrop-filter`, fundo em camadas, animação de entrada única e regras responsivas (560px). Importado por `main.js`, por isso o Vite o incorpora ao build. |
 
 ## Fluxo
 

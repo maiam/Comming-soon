@@ -8,6 +8,9 @@
 
 ## Dívida técnica
 
+- Verificar a foto de fundo com acesso ao Unsplash. No sandbox ela não carrega, então o visual final não foi conferido com a imagem.
+- Avaliar se o vidro precisa de mais refração. Hoje é CSS puro (ver `docs/decisions.md`).
+
 - Trocar `setTimeout` recursivo por cálculo baseado em `Date` com intervalo alinhado ao segundo.
 - Corrigir CSS: `overflow: none` (inválido) e `letter-spacing: 0.1` sem unidade.
 - Trocar o telefone de placeholder e o `href=""` pelos dados reais.
