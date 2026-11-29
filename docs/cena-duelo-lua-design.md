@@ -1,6 +1,6 @@
 # Cena completa: duelo na lua (design)
 
-Status: **rascunho, aguardando aprovação**. Aprovado até aqui: abordagem B (híbrido) e a luta na lua.
+Status: **aprovado**. Aprovado: abordagem B (híbrido), luta na lua e final em que o dragão é vencido e a cena congela.
 
 ## Intenção e o porquê
 

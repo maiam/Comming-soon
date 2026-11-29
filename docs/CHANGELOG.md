@@ -3,6 +3,7 @@
 ## Não publicado
 
 ### Adicionado
+- Cena do duelo na lua com Phaser (WIP): adesivos no caminho, dragão voando, duelo com São Jorge, dragão vencido e cena congelada no fim (`cena.js`, `public/sprites/`).
 - Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
 - Cena de paralaxe (`public/scene.webp` e `scene-vertical.webp`) que entra com fade 5 s após a carga. O fundo e as estrelas se movem em velocidades diferentes, sozinhos e seguindo o ponteiro (`index.html`, `style.css`, `main.js`).

@@ -22,3 +22,9 @@
 - Trocar `setTimeout` recursivo por cálculo baseado em `Date` com intervalo alinhado ao segundo.
 - Corrigir CSS: `overflow: none` (inválido) e `letter-spacing: 0.1` sem unidade.
 - Escrever um `README` com instruções de desenvolvimento (`npm install`, `npm run dev`, `npm run build`).
+
+## Cena do duelo (pendências do WIP)
+
+- Trocar os marcadores de caminhada pelo menino transparente (a folha dele tem fundo escuro e precisa de recorte).
+- Aumentar os personagens em relação à lua.
+- Tornar o efeito de dano (tinta vermelha no dragão) visível.

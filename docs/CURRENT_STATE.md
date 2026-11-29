@@ -28,3 +28,10 @@
 ## Pendências de dados
 
 - Data de lançamento real: não definida.
+
+## Cena do duelo (Phaser, WIP)
+
+- `cena.js`: carregado depois dos 5 s. Adesivos andam pelo caminho, o dragão voa até a lua, São Jorge luta, o dragão é vencido e a cena congela em 6,5 s de sequência.
+- `public/sprites/`: São Jorge e dragão em PNG transparente (folhas 10 e 11). Marcadores de caminhada no lugar do menino.
+- Ao congelar, `main.js` para as estrelas e a deriva da cena (evento `cena:congelar`).
+- Não há cena com reduced-motion: o Phaser não é carregado.
