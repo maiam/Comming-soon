@@ -39,11 +39,11 @@ O Phaser entra só depois dos 5 s, num canvas próprio, sobre o quadro (`.frame`
 
 **Caminho do menino (adesivos).** Ao longo da parte de baixo da cena, o menino aparece em sequência: um adesivo por vez, com entrada em escala e depois um ciclo de caminhada parado. Cada adesivo some depois de alguns segundos.
 
-**Duelo na lua.** Na área da lua, São Jorge e o dragão entram e lutam em loop:
+**Duelo na lua.** Na área da lua, São Jorge e o dragão entram e lutam (uma vez, até o dragão ser vencido):
 1. Aproximação: São Jorge avança com a lança.
 2. Golpe: lança com pose de investida, dragão desvia.
 3. Contra-ataque: dragão solta fogo, São Jorge se protege com o escudo.
-4. Retorno à posição inicial, e o ciclo recomeça.
+4. Final: o dragão é vencido e cai na lua. A cena congela.
 
 **Dragão voando.** Uma pose de asas abertas desliza por uma curva no céu, com um leve sobe e desce. Não há ciclo de bater de asas, porque a prancha não tem essa sequência.
 
@@ -54,7 +54,7 @@ A lua e o caminho são medidos em fração da imagem, uma vez para a horizontal 
 ## Desempenho e carregamento
 
 - O Phaser é carregado só depois dos 5 s (import dinâmico). Não pesa na abertura.
-- Sprites em WebP com fundo transparente, em tamanhos moderados. Um atlas por personagem.
+- Sprites em PNG com fundo transparente, um arquivo por pose (sem atlas).
 
 ## Reduced-motion
 
@@ -67,9 +67,10 @@ Com `prefers-reduced-motion`, a cena entra com fade e fica parada. Não há Phas
 - Dragão voando: deslizamento com sobe e desce, sem ciclo de asas.
 - Phaser num canvas próprio, acima da imagem e abaixo das estrelas, ou acima das estrelas (a definir na implementação).
 
-## Pergunta em aberto (a sua decisão)
+## Decisões de final
 
-- **O duelo termina ou repete?** Padrão proposto: repete em loop. Se preferir, pode terminar com o dragão vencido e a cena congelada.
+- O duelo termina com o dragão vencido e a cena congelada. Não repete.
+- Ao girar o aparelho depois do congelamento, a cena volta na pose final, sem repetir o duelo.
 
 ## Riscos
 

@@ -9,6 +9,7 @@ Site estático de uma única página, sem backend. O código é servido como arq
 | Arquivo | Responsabilidade |
 |---|---|
 | `index.html` | Um `.frame` de proporção fixa com três camadas: `.hero` (abertura, `public/hero.webp` ou `hero-vertical.webp`, com a pílula `.hero-pill` e `[data-countdown]`), `.scene` (cena, `public/scene.webp` ou `scene-vertical.webp`, entra após 5 s) e `<canvas class="sparkles">` por cima das duas. Rodapé. Carrega `main.js` como módulo. |
+| `cena.js` | Cena do duelo com Phaser, carregada depois dos 5 s. Adesivos, dragão voando, duelo e congelamento. Congela em 6,5 s de sequência. |
 | `main.js` | Lógica do contador (`updateCountdown()` escreve em `[data-countdown]`), o rastro do cursor (só com mouse de precisão) e as estrelas no canvas (piscam sempre; reagem ao mouse só com mouse de precisão; com `reduced-motion`, desenham uma vez). |
 | `style.css` | Posição da pílula em percentual da imagem (`.hero-pill`), rótulo sólido que cobre o texto original (`.face`), revelação por hover (mouse) ou por `.show` (toque), bloco `(orientation: portrait)` com a imagem vertical, canvas `.sparkles` sem eventos, rastro. Importado por `main.js`, por isso o Vite o incorpora ao build. |
 

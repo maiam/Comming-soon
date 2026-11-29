@@ -68,6 +68,12 @@ class CenaScene extends Phaser.Scene {
       });
     }
 
+    // Se a cena já congelou (rotação depois do fim), mostra a pose final, sem repetir o duelo.
+    if (this.game.registry.get("congelada")) {
+      this.finalState();
+      return;
+    }
+
     this.stickerCount = 0;
     this.time.addEvent({ delay: 1800, repeat: 3, callback: () => this.sticker() });
     this.timeline();
@@ -183,12 +189,24 @@ class CenaScene extends Phaser.Scene {
     this.time.delayedCall(END_MS, () => this.freeze());
   }
 
+  // Pose final: São Jorge de pé e o dragão vencido na lua, sem animação.
+  finalState() {
+    const { moon: m, L, H } = this;
+    this.sj = this.add.image(m.x - m.r * 0.45, m.y + m.r * 0.75, "sj_em_pe").setOrigin(0.5, 1);
+    this.sj.setScale((L.sjH * H) / this.sj.height);
+    this.dragon = this.add.image(m.x + m.r * 0.55, m.y + m.r * 0.35, "dragao_derrotado");
+    this.dragon.setScale((L.dragH * H) / this.dragon.height);
+    this.game.registry.set("congelada", true);
+    document.dispatchEvent(new CustomEvent("cena:congelar"));
+  }
+
   freeze() {
     this.tweens.killAll();
     this.time.removeAllEvents();
     this.children.each((child) => {
       if (child.anims) child.anims.stop();
     });
+    this.game.registry.set("congelada", true);
     // main.js para também as estrelas e a deriva da cena.
     document.dispatchEvent(new CustomEvent("cena:congelar"));
   }
@@ -220,7 +238,8 @@ export function startCena(container) {
     lastH = h;
     game.registry.set("portrait", orientation());
     game.scale.resize(w, h);
-    game.scene.getScene("cena").scene.restart();
+    // Pode ser null se o redimensionamento chegar antes de o Phaser iniciar a cena.
+    game.scene.getScene("cena")?.scene.restart();
   }).observe(container);
 
   return game;

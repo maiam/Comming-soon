@@ -178,6 +178,7 @@ document.addEventListener("cena:congelar", () => {
 function sparkleFrame(time) {
   if (cenaCongelada) return; // sem próximo frame: estrelas e deriva param
   const seconds = time / 1000;
+  lastSeconds = seconds;
   drawSparkles(seconds);
 
   if (document.body.classList.contains("scene-on")) {
@@ -200,10 +201,13 @@ function sparkleFrame(time) {
   requestAnimationFrame(sparkleFrame);
 }
 
-// Redimensionar o canvas limpa o desenho; com reduced-motion, redesenha a imagem estática.
+// Redimensionar o canvas limpa o desenho. Com reduced-motion, ou com a cena congelada,
+// redesenha as estrelas no último instante (sem próximo frame para fazê-lo).
+let lastSeconds = 0;
 function onSparkleResize() {
   resizeSparkles();
   if (reduceMotion) drawSparkles(0);
+  else if (cenaCongelada) drawSparkles(lastSeconds);
 }
 
 onSparkleResize();
