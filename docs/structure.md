@@ -4,18 +4,17 @@
 
 ```
 Comming-soon/
-├── .gitignore            # logs, node_modules, arquivos de editor (dist/ não está ignorado)
+├── .gitignore            # logs, node_modules, dist/, arquivos de editor
 ├── LICENSE               # MIT
 ├── README.md             # entrada da documentação
 ├── index.html            # página única
 ├── main.js               # lógica do contador
 ├── style.css             # estilos
-├── javascript.svg        # não referenciado no código
 ├── package.json          # scripts e dependência de build
 ├── package-lock.json     # versões travadas
 ├── public/
 │   └── favicon.ico       # copiado como estático pelo Vite
-├── dist/                 # saída do build (versionada)
+├── dist/                 # saída do build (ignorada pelo git)
 │   ├── index.html
 │   ├── favicon.ico
 │   └── assets/           # JS e CSS com hash no nome
