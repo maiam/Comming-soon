@@ -55,6 +55,8 @@ document.addEventListener("mousemove", (event) => {
 // redimensionamento. Piscam sempre; perto do mouse acendem e se afastam um pouco.
 // Só com mouse de precisão há reação ao mouse. Com reduced-motion, desenha uma vez.
 const heroEl = document.querySelector(".hero");
+const frameEl = document.querySelector(".frame");
+const sceneImg = document.querySelector(".scene img");
 const sparkleCanvas = document.querySelector(".sparkles");
 const sctx = sparkleCanvas.getContext("2d");
 const REACT_RADIUS = 120;
@@ -93,8 +95,9 @@ let heroW = 0;
 let heroH = 0;
 let pointer = null; // posição do mouse dentro da imagem, ou null
 
+// heroW/heroH guardam o tamanho do quadro (abertura, cena e estrelas têm o mesmo tamanho).
 function resizeSparkles() {
-  const rect = heroEl.getBoundingClientRect();
+  const rect = frameEl.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
   heroW = rect.width;
   heroH = rect.height;
@@ -154,9 +157,34 @@ window.addEventListener("scroll", () => {
   scrollY = window.scrollY;
 }, { passive: true });
 
+// Cena (depois de 5 s): duas camadas em paralaxe, que se movem sozinhas e também
+// seguem o ponteiro. O fundo (cena) anda devagar; as estrelas, à frente, andam mais.
+const SCENE_DELAY_MS = 5000;
+setTimeout(() => {
+  document.body.classList.add("scene-on");
+}, SCENE_DELAY_MS);
+
 function sparkleFrame(time) {
-  drawSparkles(time / 1000);
-  sparkleCanvas.style.transform = `translate3d(0, ${scrollY * 0.1}px, 0)`;
+  const seconds = time / 1000;
+  drawSparkles(seconds);
+
+  if (document.body.classList.contains("scene-on")) {
+    // Ponteiro normalizado de -0,5 a 0,5 no quadro; 0 quando não há ponteiro.
+    const px = pointer ? pointer.x / heroW - 0.5 : 0;
+    const py = pointer ? pointer.y / heroH - 0.5 : 0;
+    // Fundo: deriva lenta, em sentido oposto ao ponteiro.
+    const bgX = Math.sin(seconds * 0.3) * 8 - px * 12;
+    const bgY = Math.cos(seconds * 0.25) * 6 - py * 10;
+    sceneImg.style.transform = `scale(1.06) translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0)`;
+    // Estrelas: deriva mais rápida e no sentido do ponteiro (camada à frente).
+    const fgX = Math.sin(seconds * 0.45) * 16 + px * 22;
+    const fgY = Math.cos(seconds * 0.35) * 10 + py * 16;
+    sparkleCanvas.style.transform = `translate3d(${fgX.toFixed(1)}px, ${fgY.toFixed(1)}px, 0)`;
+  } else {
+    // Abertura: estrelas com o paralaxe leve de rolagem.
+    sparkleCanvas.style.transform = `translate3d(0, ${(scrollY * 0.1).toFixed(1)}px, 0)`;
+  }
+
   requestAnimationFrame(sparkleFrame);
 }
 
@@ -167,7 +195,7 @@ function onSparkleResize() {
 }
 
 onSparkleResize();
-new ResizeObserver(onSparkleResize).observe(heroEl);
+new ResizeObserver(onSparkleResize).observe(frameEl);
 
 if (!reduceMotion) {
   requestAnimationFrame(sparkleFrame);
@@ -175,7 +203,7 @@ if (!reduceMotion) {
 
 if (finePointer) {
   window.addEventListener("mousemove", (event) => {
-    const rect = heroEl.getBoundingClientRect();
+    const rect = frameEl.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
     const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
@@ -190,15 +218,15 @@ if (finePointer) {
 // A reação some 0,7 s depois de soltar o dedo.
 let touchReleaseTimer = null;
 function setPointerFromTouch(touch) {
-  const rect = heroEl.getBoundingClientRect();
+  const rect = frameEl.getBoundingClientRect();
   pointer = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
 }
-// targetTouches: só os dedos que começaram sobre a imagem, não todos na tela.
-heroEl.addEventListener("touchstart", (event) => {
+// targetTouches: só os dedos que começaram sobre o quadro, não todos na tela.
+frameEl.addEventListener("touchstart", (event) => {
   clearTimeout(touchReleaseTimer);
   if (event.targetTouches[0]) setPointerFromTouch(event.targetTouches[0]);
 }, { passive: true });
-heroEl.addEventListener("touchmove", (event) => {
+frameEl.addEventListener("touchmove", (event) => {
   if (event.targetTouches[0]) setPointerFromTouch(event.targetTouches[0]);
 }, { passive: true });
 // touchcancel (gesto do sistema, zoom ou rolagem nativa) também solta a reação.
@@ -208,8 +236,8 @@ function releaseTouchPointer() {
     pointer = null;
   }, 700);
 }
-heroEl.addEventListener("touchend", releaseTouchPointer, { passive: true });
-heroEl.addEventListener("touchcancel", releaseTouchPointer, { passive: true });
+frameEl.addEventListener("touchend", releaseTouchPointer, { passive: true });
+frameEl.addEventListener("touchcancel", releaseTouchPointer, { passive: true });
 
 // Toque na pílula (sem mouse de precisão): mostra o contador por 4 segundos.
 if (!finePointer) {

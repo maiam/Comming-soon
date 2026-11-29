@@ -15,6 +15,8 @@
 - **Dias, horas, minutos e segundos:** formam um único tempo restante até o alvo, sem valores negativos.
 - **Timer:** `setTimeout` recursivo de 1 segundo, sujeito a acúmulo de atraso.
 - **Contador na pílula:** com mouse de precisão, aparece ao passar o mouse sobre a pílula. Em toque, aparece por 4 segundos ao tocar na pílula. Depois volta o "EM BREVE" original da imagem.
+- **Cena após 5 s:** a abertura faz fade e entra a cena (`public/scene.webp` ou `scene-vertical.webp`). A troca é só de ida. Com `reduced-motion`, a cena fica estática (ver `docs/decisions.md`).
+- **Paralaxe da cena:** o fundo anda devagar e as estrelas andam mais, sozinhas e seguindo o ponteiro.
 - **Imagem por orientação:** em tela em pé usa `public/hero-vertical.webp` (1024 x 1536). Em tela deitada usa `public/hero.webp` (1672 x 941).
 - **Toque nas estrelas:** o dedo na imagem faz o mesmo que o cursor. A reação some 0,7 s depois de soltar.
 - **Paralaxe na rolagem:** a camada de estrelas anda a 10% da rolagem. Não aparece hoje, porque a página não rola (ver `docs/decisions.md`).

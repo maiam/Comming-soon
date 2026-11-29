@@ -12,6 +12,8 @@
 - **Cutout 2D (B):** depende dos arquivos em camadas da ilustração (menino, capa, dragão, lua, nuvens, cidade), em PNG transparente. Sem eles, não é possível. Pedir ao cliente.
 - Celular: faixa escura acima e abaixo da imagem vertical. Opção: ajustar o fundo do `body` ao tom da imagem.
 - Paralaxe por rolagem: só faz efeito se a página tiver conteúdo abaixo da imagem. Decidir se haverá.
+- **Cena (decisões a confirmar):** se a troca deve ser só de ida; se a cena deve ter alguma ação (por exemplo, voltar à abertura); e se o contador deve aparecer também na cena.
+- **Paralaxe real da cena:** hoje mexe a imagem inteira. Para profundidade de verdade, precisa do cutout por camadas.
 - **Inclinação do aparelho (C):** adiada. Pede permissão no iPhone e gasta bateria.
 - **Peças da prancha 4:** cidade, plantas, nuvens, planetas, estrelas, partículas e vento estão separados em fundo branco. Ainda não estão em uso. Servem para o cutout (B).
 - Celular (versão antiga): o contador fica com ~8 px de fonte e a pílula com ~133 px, porque a imagem inteira cabe na largura. Opções: (a) recortar a imagem em torno da pílula em telas estreitas; (b) aceitar como está; (c) revelar o contador com toque na pílula.
