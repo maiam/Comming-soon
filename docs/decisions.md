@@ -62,7 +62,25 @@
 
 **Trade-off 2:** em celular estreito a pílula fica pequena (ver `docs/NEXT_STEPS.md`).
 
-**Acesso:** o contador só aparece com `(hover: hover) and (pointer: fine)`. Em toque, o "EM BREVE" da imagem continua aparecendo.
+**Acesso (superada):** esta nota vale só para a versão anterior ao celular. Com mouse, o contador aparece no hover. Em toque, aparece por 4 segundos ao tocar na pílula (ver "Celular sem mouse" acima).
+
+## Celular sem mouse: toque e vida automática
+
+**Decisão (aprovada):** em celular, (A) as estrelas piscam o tempo todo, reagem ao toque e têm paralaxe leve na rolagem; (B) tocar na pílula mostra o contador por 4 segundos e depois volta o "EM BREVE". A inclinação do aparelho (C) ficou de fora.
+
+**Vertical:** `public/hero-vertical.webp` (1024 x 1536) é usada em telas em pé, via `<picture>`. A pílula tem posição própria nessa imagem (`left 16.41%`, `top 53.78%`, `width 67.38%`, `height 7.81%`), e o contador fica maior.
+
+**Motivo:** celular não tem hover. Toque e movimento automático funcionam sem pedir permissão, e não dependem de sensores.
+
+**Trade-off:** a rolagem não existe hoje. A composição cabe na tela em 360, 390 e 430 px de largura, então o paralaxe por rolagem está no código, mas não aparece até a página ter mais conteúdo.
+
+## Interatividade em duas etapas: estrelas agora, cutout depois
+
+**Decisão:** primeiro (A), estrelas e brilhos no canvas sobre a imagem atual, que reagem ao mouse. Depois (B), cutout 2D por camadas: menino, capa, dragão, lua e nuvens animados em paralaxe.
+
+**Motivo:** a página usa uma imagem achatada, com as camadas fundidas. B só é possível com os arquivos separados por elemento. A já entrega interatividade sem assets novos.
+
+**Trade-off:** as estrelas ficam em posições fixas, definidas na carga da página e relativas à imagem. Elas não são elementos da ilustração, então não se movem com ela.
 
 ## Efeito de cursor com descoberta (opção C)
 

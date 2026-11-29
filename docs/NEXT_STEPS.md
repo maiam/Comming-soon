@@ -9,7 +9,12 @@
 ## Dívida técnica
 
 - Avaliar se o vidro precisa de mais refração. Hoje é CSS puro (ver `docs/decisions.md`).
-- Celular: o contador fica com ~8 px de fonte e a pílula com ~133 px, porque a imagem inteira cabe na largura. Opções: (a) recortar a imagem em torno da pílula em telas estreitas; (b) aceitar como está; (c) revelar o contador com toque na pílula.
+- **Cutout 2D (B):** depende dos arquivos em camadas da ilustração (menino, capa, dragão, lua, nuvens, cidade), em PNG transparente. Sem eles, não é possível. Pedir ao cliente.
+- Celular: faixa escura acima e abaixo da imagem vertical. Opção: ajustar o fundo do `body` ao tom da imagem.
+- Paralaxe por rolagem: só faz efeito se a página tiver conteúdo abaixo da imagem. Decidir se haverá.
+- **Inclinação do aparelho (C):** adiada. Pede permissão no iPhone e gasta bateria.
+- **Peças da prancha 4:** cidade, plantas, nuvens, planetas, estrelas, partículas e vento estão separados em fundo branco. Ainda não estão em uso. Servem para o cutout (B).
+- Celular (versão antiga): o contador fica com ~8 px de fonte e a pílula com ~133 px, porque a imagem inteira cabe na largura. Opções: (a) recortar a imagem em torno da pílula em telas estreitas; (b) aceitar como está; (c) revelar o contador com toque na pílula.
 - Confirmar com o cliente: o título da página (`<title>` ainda diz "Comming Soon", mas a imagem é o lançamento de "O cavaleiro da lua") e se o contador deve aparecer também em toque.
 
 - Trocar `setTimeout` recursivo por cálculo baseado em `Date` com intervalo alinhado ao segundo.

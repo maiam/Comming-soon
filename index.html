@@ -13,12 +13,22 @@
   <body>
     <main class="stage">
       <div class="hero">
-        <img
-          src="/hero.webp"
-          width="1672"
-          height="941"
-          alt="O cavaleiro da lua. Em breve. Lançamento do livro"
-        />
+        <picture>
+          <source
+            media="(orientation: portrait)"
+            srcset="/hero-vertical.webp"
+            width="1024"
+            height="1536"
+          />
+          <img
+            src="/hero.webp"
+            width="1672"
+            height="941"
+            alt="O cavaleiro da lua. Em breve. Lançamento do livro"
+          />
+        </picture>
+        <!-- Estrelas que piscam e reagem ao mouse (desenhadas por main.js). -->
+        <canvas class="sparkles" aria-hidden="true"></canvas>
         <!-- Área da pílula "EM BREVE" da imagem. Ao passar o mouse, mostra o contador. -->
         <div class="hero-pill">
           <div class="face">
