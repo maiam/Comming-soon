@@ -10,17 +10,18 @@ import Phaser from "phaser";
 // Posições em fração do quadro (.frame). Valores medidos sobre public/scene.webp
 // (1672 x 941) e public/scene-vertical.webp (1024 x 1536).
 
+// Medidas sobre public/scene.webp (1672 x 941) e public/scene-vertical.webp (1024 x 1536).
 const LAYOUT = {
   horizontal: {
-    moon: { cx: 0.7786, cy: 0.255, r: 0.1076 }, // r é fração da largura
-    path: 0.893, // y do caminho, fração da altura
+    moon: { cx: 0.7947, cy: 0.2519, r: 0.1196 }, // r é fração da largura
+    path: 0.89, // y do chão (topo da grama), fração da altura
     sjH: 0.26, // altura de São Jorge, fração da altura do quadro
     dragH: 0.24,
     boyH: 0.16,
   },
   vertical: {
-    moon: { cx: 0.684, cy: 0.208, r: 0.215 },
-    path: 0.866,
+    moon: { cx: 0.7178, cy: 0.1823, r: 0.2051 },
+    path: 0.845,
     sjH: 0.2,
     dragH: 0.18,
     boyH: 0.12,

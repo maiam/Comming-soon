@@ -41,3 +41,8 @@
 - Entra com fade quando o menino sai da cena (evento `cena:menino-saiu`). Com reduced-motion, entra junto com a cena.
 - Imagens: `public/cta.webp` (horizontal, 1672 x 941) e `public/cta-vertical.webp` (vertical, 1024 x 1536).
 - Botão: área sobre a pílula, medida em percentual de cada imagem. Abre https://www.record.com.br/products/o-cavaleiro-da-lua em nova aba.
+
+## Cena com terreno plano
+
+- Imagens da cena: `public/scene.webp` (1672 x 941) e `public/scene-vertical.webp` (1024 x 1536).
+- Lua e chão medidos nas novas imagens: horizontal `cx 0.7947, cy 0.2519, r 0.1196, chão 0.89`; vertical `cx 0.7178, cy 0.1823, r 0.2051, chão 0.845` (em `cena.js`).
