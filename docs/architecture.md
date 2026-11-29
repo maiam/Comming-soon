@@ -8,9 +8,9 @@ Site estático de uma única página, sem backend. O código é servido como arq
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `index.html` | Estrutura da página: chip de título, bloco do contador (4 campos com `data-*`), rodapé. Carrega `main.js` como módulo. |
-| `main.js` | Lógica do contador, que calcula o tempo restante e escreve nos elementos do DOM. Também o efeito de cursor: cria pontos de rastro e mostra a frase escondida ao passar sobre o contador. |
-| `style.css` | Tema claro com tokens em `:root`. Painéis de vidro via `backdrop-filter`, fundo em camadas sobre `public/background.webp`, animação de entrada única e regras responsivas (560px). Importado por `main.js`, por isso o Vite o incorpora ao build. |
+| `index.html` | Imagem `public/hero.webp` e, por cima da pílula "EM BREVE", o rótulo `.hero-pill` com `[data-countdown]`. Rodapé. Carrega `main.js` como módulo. |
+| `main.js` | Lógica do contador (`updateCountdown()` escreve em `[data-countdown]`) e o rastro do cursor, criado só com mouse de precisão. |
+| `style.css` | Posição da pílula em percentual da imagem (`.hero-pill`), rótulo sólido que cobre o texto original (`.face`), revelação por hover, rastro. Importado por `main.js`, por isso o Vite o incorpora ao build. |
 
 ## Fluxo
 

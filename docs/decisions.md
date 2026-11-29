@@ -36,6 +36,8 @@
 
 ## Visual liquid glass em tema claro, com imagem padrão
 
+> **Substituída** pela decisão "Imagem de lançamento como layout" abaixo. Mantida como histórico.
+
 **Decisão:** painéis de vidro fosco (`backdrop-filter` com blur e saturação, borda clara, brilho interno) sobre a imagem padrão `public/background.webp`. Tema claro, com texto azul-noite.
 
 **Motivo:** a imagem de fundo escolhida pelo cliente é clara, lilás e pastel. Sobre ela, um véu escuro deixaria o visual turvo. O tema claro segue a paleta da imagem. Vidro precisa de variação de fundo para aparecer, e a imagem dá isso. O acento coral vem do ponteiro do relógio original e fica só nos segundos, em tom mais escuro para manter o contraste sobre fundo claro.
@@ -48,7 +50,23 @@
 
 **Trade-off 2:** o vidro depende de um fundo com variação de cor. Se a imagem for trocada por algo uniforme, o efeito perde força e o `body::after` (halos) passa a ser a única variação.
 
+## Imagem de lançamento como layout
+
+**Decisão:** a imagem `public/hero.webp` é o conteúdo principal. O contador fica numa camada por cima da pílula "EM BREVE", com posição e tamanho em percentual da imagem (1672 x 941).
+
+**Motivo:** a imagem já traz título, personagem e a pílula. Recriar isso em HTML não teria ganho e perderia a identidade visual do cliente.
+
+**Como o texto original é coberto:** o "EM BREVE" está gravado na imagem. Para ele sumir ao mostrar o contador, o rótulo tem fundo sólido com as cores do vidro, amostradas da própria imagem. Um fundo translúcido deixaria o texto aparecer.
+
+**Trade-off:** a posição depende da proporção da imagem. Se ela for trocada, as porcentagens em `style.css` (`.hero-pill`) precisam ser recalculadas.
+
+**Trade-off 2:** em celular estreito a pílula fica pequena (ver `docs/NEXT_STEPS.md`).
+
+**Acesso:** o contador só aparece com `(hover: hover) and (pointer: fine)`. Em toque, o "EM BREVE" da imagem continua aparecendo.
+
 ## Efeito de cursor com descoberta (opção C)
+
+> **Parcialmente substituída:** a frase escondida foi removida com a nova página. O rastro do cursor continua, em dourado.
 
 **Decisão:** pontos coralinos são deixados onde o mouse passa, e uma frase escondida aparece ao passar sobre o contador.
 
