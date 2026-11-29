@@ -1,6 +1,6 @@
 # Contexto do projeto
 
-Página "Comming Soon" de uma única tela: um contador regressivo (dias, horas, minutos, segundos) até a data de lançamento de um novo website.
+Página de espera de uma única tela. Usa a imagem de lançamento de "O cavaleiro da lua" (título, personagem e pílula "EM BREVE" já estão na imagem). Ao passar o mouse sobre a pílula, aparece um contador regressivo (dias, horas, minutos, segundos) até a data de lançamento.
 
 - **Tipo:** site estático, sem backend, sem framework.
 - **Stack:** HTML, CSS e JavaScript puro, empacotado com Vite 3.
@@ -10,4 +10,4 @@ Página "Comming Soon" de uma única tela: um contador regressivo (dias, horas, 
 
 ## Escopo
 
-Apenas a página de espera. Não há rotas, formulários, autenticação nem dados persistidos. A interação é só visual e fica no navegador: rastro do cursor e uma frase escondida ao passar sobre o contador. Qualquer outra funcionalidade é nova decisão de produto.
+Apenas a página de espera. Não há rotas, formulários, autenticação nem dados persistidos. A interação é só visual e fica no navegador: contador que aparece ao passar o mouse sobre a pílula, e rastro do cursor. Qualquer outra funcionalidade é nova decisão de produto.

@@ -1,6 +1,6 @@
 # Comming-soon
 
-Página "Comming Soon" de uma única tela, com contador regressivo (dias, horas, minutos e segundos) até a data de lançamento de um novo website.
+Página de espera de uma única tela, com a imagem de lançamento de "O cavaleiro da lua". Ao passar o mouse sobre a pílula "EM BREVE" da imagem, aparece um contador regressivo (dias, horas, minutos e segundos) até a data de lançamento.
 
 ## 📚 Documentação
 | | |

@@ -7,6 +7,10 @@
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
 
 ### Alterado
+- Página passa a usar a imagem de lançamento `public/hero.webp` como layout. O contador aparece ao passar o mouse sobre a pílula "EM BREVE" da imagem e volta o texto original ao sair (`index.html`, `style.css`, `main.js`).
+- Removidos o painel de contador de quatro campos, o chip, a frase escondida e o título em HTML, substituídos pela imagem. O rastro do cursor passa a ser dourado.
+- `updateElapsedTime()` renomeada para `updateCountdown()`.
+- Removido `public/background.webp`, sem uso desde a troca para a imagem de lançamento.
 - Removidos o header com texto e telefone de placeholder e o título "Novo website está a caminho!". O chip agora diz "Comming Soon" (`index.html`, `style.css`).
 - Rodapé alterado para `Copyright: @maiamapps` (`index.html`).
 - Visual redesenhado com estilo liquid glass: painéis de vidro para o contador e o header, tipografia Unbounded e Manrope, acento coral nos segundos (`style.css`, `index.html`).
