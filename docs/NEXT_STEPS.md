@@ -9,6 +9,7 @@
 ## Dívida técnica
 
 - Avaliar se o vidro precisa de mais refração. Hoje é CSS puro (ver `docs/decisions.md`).
+- **Cutout 2D (B):** depende dos arquivos em camadas da ilustração (menino, capa, dragão, lua, nuvens, cidade), em PNG transparente. Sem eles, não é possível. Pedir ao cliente.
 - Celular: o contador fica com ~8 px de fonte e a pílula com ~133 px, porque a imagem inteira cabe na largura. Opções: (a) recortar a imagem em torno da pílula em telas estreitas; (b) aceitar como está; (c) revelar o contador com toque na pílula.
 - Confirmar com o cliente: o título da página (`<title>` ainda diz "Comming Soon", mas a imagem é o lançamento de "O cavaleiro da lua") e se o contador deve aparecer também em toque.
 

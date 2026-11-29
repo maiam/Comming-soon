@@ -57,6 +57,15 @@ body {
   height: 100%;
 }
 
+/* Estrelas (canvas) sobre a imagem. Sem eventos: o mouse é lido por main.js. */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Pílula da imagem: 340–912 px em x e 438–542 px em y, sobre 1672 x 941.
    É a área que recebe o mouse. Não tem aparência própria. */
 .hero-pill {

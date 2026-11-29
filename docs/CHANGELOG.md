@@ -6,6 +6,9 @@
 - Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
 
+### Adicionado
+- Estrelas no canvas sobre a imagem: piscam continuamente e reagem ao mouse com mouse de precisão. Com `reduced-motion`, desenham uma vez (`index.html`, `style.css`, `main.js`).
+
 ### Removido
 - `dist/` deixa de ser versionado e passa a ser ignorado pelo `.gitignore`. Era build defasado do código.
 - `javascript.svg`, arquivo não referenciado.

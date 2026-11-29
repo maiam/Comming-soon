@@ -10,4 +10,4 @@ Página de espera de uma única tela. Usa a imagem de lançamento de "O cavaleir
 
 ## Escopo
 
-Apenas a página de espera. Não há rotas, formulários, autenticação nem dados persistidos. A interação é só visual e fica no navegador: contador que aparece ao passar o mouse sobre a pílula, e rastro do cursor. Qualquer outra funcionalidade é nova decisão de produto.
+Apenas a página de espera. Não há rotas, formulários, autenticação nem dados persistidos. A interação é só visual e fica no navegador: contador que aparece ao passar o mouse sobre a pílula, estrelas que reagem ao mouse e rastro do cursor. A animação em cutout 2D está planejada, mas depende das camadas da ilustração. Qualquer outra funcionalidade é nova decisão de produto.

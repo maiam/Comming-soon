@@ -64,6 +64,14 @@
 
 **Acesso:** o contador só aparece com `(hover: hover) and (pointer: fine)`. Em toque, o "EM BREVE" da imagem continua aparecendo.
 
+## Interatividade em duas etapas: estrelas agora, cutout depois
+
+**Decisão:** primeiro (A), estrelas e brilhos no canvas sobre a imagem atual, que reagem ao mouse. Depois (B), cutout 2D por camadas: menino, capa, dragão, lua e nuvens animados em paralaxe.
+
+**Motivo:** a página usa uma imagem achatada, com as camadas fundidas. B só é possível com os arquivos separados por elemento. A já entrega interatividade sem assets novos.
+
+**Trade-off:** as estrelas ficam em posições fixas, definidas na carga da página e relativas à imagem. Elas não são elementos da ilustração, então não se movem com ela.
+
 ## Efeito de cursor com descoberta (opção C)
 
 > **Parcialmente substituída:** a frase escondida foi removida com a nova página. O rastro do cursor continua, em dourado.
