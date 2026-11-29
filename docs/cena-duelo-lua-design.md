@@ -81,3 +81,10 @@ Com `prefers-reduced-motion`, a cena entra com fade e fica parada. Não há Phas
 ## Próximo passo
 
 Depois da aprovação deste documento: recorte das poses (PNG transparente), medição da lua nas duas orientações, implementação em etapas (fundo + Phaser, adesivos, duelo, dragão voando), e testes no navegador em celular em pé, celular deitado e desktop.
+
+## Versão aprovada (cena final)
+
+1. O menino anda pelo caminho, para no meio da tela, senta e olha para a lua (frames de "olhar", voltados para cima e para a direita). Fica parado nessa pose.
+2. O dragão voa até a lua.
+3. São Jorge aparece na lua e luta com o dragão: investida, mordida, fogo, escudo.
+4. O dragão é vencido e enrola-se sobre São Jorge, que está sentado. Essa é a pose final, e a cena congela.
