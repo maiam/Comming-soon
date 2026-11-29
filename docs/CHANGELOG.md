@@ -2,9 +2,11 @@
 
 ## Não publicado
 
+### Alterado
+- Contador passa a usar data provisória de fim de ano, calculada por `getTargetDate()`. Dias, horas, minutos e segundos contam até o mesmo alvo (`main.js`).
+
 ### Corrigido
-- Contador de dias não exibe mais valores negativos quando a data de lançamento já passou (`main.js`).
+- Contador não exibe mais valores negativos quando a data já passou (`main.js`).
 
 ### Adicionado
-- Constante `LAUNCH_DATE` para concentrar a data de lançamento.
-- Base de documentação em `docs/`: contexto, estado atual e próximos passos.
+- Base de documentação em `docs/`: contexto, estado atual, próximos passos e changelog.
