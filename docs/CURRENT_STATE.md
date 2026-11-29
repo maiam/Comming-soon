@@ -6,6 +6,7 @@
 - `index.html`: layout com header (telefone de placeholder), bloco do contador e rodapé.
 - `style.css`: efeito de vidro, fundo por hotlink do Unsplash, media queries em 680px e 400px.
 - `dist/`: build do Vite, versionado no git. **Não foi regenerado** após as mudanças em `main.js`.
+- Documentação técnica gerada pelo plugin Make Documentation: `README.md`, `docs/architecture.md`, `docs/structure.md`, `docs/installation.md`, `docs/decisions.md`.
 
 ## Comportamento conhecido
 
