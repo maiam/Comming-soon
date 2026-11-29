@@ -47,3 +47,10 @@
 - Imagens da cena: `public/scene.webp` (1672 x 941) e `public/scene-vertical.webp` (1024 x 1536).
 - Lua e chão medidos nas novas imagens: horizontal `cx 0.7947, cy 0.2519, r 0.1196, chão 0.89`; vertical `cx 0.7178, cy 0.1823, r 0.2051, chão 0.845` (em `cena.js`).
 - Dragão voa até a lua com o ciclo de 8 frames da prancha 21. A animação para quando o dragão recebe uma pose de luta.
+
+## Navegação entre telas
+
+- Três telas: 0 abertura, 1 cena, 2 compra. Setas laterais e teclado trocam de tela (`main.js`, função `showScreen`).
+- Sem navegação, a troca é automática: cena aos 5 s; compra quando o menino sai. Ao navegar, a troca automática é cancelada.
+- Com `reduced-motion`, a compra aparece junto com a cena, sem Phaser.
+- Setas: `public/nav-prev.png` e `public/nav-next.png`.
