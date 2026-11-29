@@ -2,7 +2,7 @@ import Phaser from "phaser";
 
 // Cena do duelo na lua, com Phaser. Carregada só depois dos 5 s (ver main.js).
 // Fundo = a imagem da cena (já no HTML). Aqui ficam os personagens recortados.
-// Sequência: adesivos andam pelo caminho, o dragão voa até a lua, São Jorge aparece,
+// Sequência: o menino anda pelo caminho e senta, o dragão voa até a lua, São Jorge aparece,
 // luta, o dragão é vencido e a cena congela no fim.
 // Posições em fração do quadro (.frame). Valores medidos sobre public/scene.webp
 // (1672 x 941) e public/scene-vertical.webp (1024 x 1536).
@@ -27,18 +27,36 @@ const LAYOUT = {
 const END_MS = 6500; // a cena congela aqui
 
 const ASSETS = {
-  marcador_andando_1: "/sprites/marcador_andando_1.png",
-  marcador_andando_2: "/sprites/marcador_andando_2.png",
-  marcador_andando_3: "/sprites/marcador_andando_3.png",
-  marcador_andando_4: "/sprites/marcador_andando_4.png",
-  marcador_andando_5: "/sprites/marcador_andando_5.png",
+  menino_andando_1: "/sprites/menino_andando_1.png",
+  menino_andando_2: "/sprites/menino_andando_2.png",
+  menino_andando_3: "/sprites/menino_andando_3.png",
+  menino_andando_4: "/sprites/menino_andando_4.png",
+  menino_andando_5: "/sprites/menino_andando_5.png",
+  menino_andando_6: "/sprites/menino_andando_6.png",
+  menino_andando_7: "/sprites/menino_andando_7.png",
+  menino_andando_8: "/sprites/menino_andando_8.png",
+  menino_sentando_1: "/sprites/menino_sentando_1.png",
+  menino_sentando_2: "/sprites/menino_sentando_2.png",
+  menino_sentando_3: "/sprites/menino_sentando_3.png",
+  menino_sentando_4: "/sprites/menino_sentando_4.png",
+  menino_sentando_5: "/sprites/menino_sentando_5.png",
+  menino_sentando_6: "/sprites/menino_sentando_6.png",
+  menino_sentando_7: "/sprites/menino_sentando_7.png",
+  menino_sentando_8: "/sprites/menino_sentando_8.png",
+  menino_olhando_1: "/sprites/menino_olhando_1.png",
+  menino_olhando_2: "/sprites/menino_olhando_2.png",
+  menino_olhando_3: "/sprites/menino_olhando_3.png",
+  menino_olhando_4: "/sprites/menino_olhando_4.png",
+  menino_olhando_5: "/sprites/menino_olhando_5.png",
+  menino_olhando_6: "/sprites/menino_olhando_6.png",
   sj_em_pe: "/sprites/sj_em_pe.png",
   sj_investida: "/sprites/sj_investida.png",
   sj_escudo: "/sprites/sj_escudo.png",
+  sj_sentado: "/sprites/sj_sentado.png",
   dragao_voando: "/sprites/dragao_voando.png",
   dragao_mordida: "/sprites/dragao_mordida.png",
   dragao_fogo: "/sprites/dragao_fogo.png",
-  dragao_derrotado: "/sprites/dragao_derrotado.png",
+  dragao_enrolado: "/sprites/dragao_enrolado.png",
 };
 
 class CenaScene extends Phaser.Scene {
@@ -62,9 +80,21 @@ class CenaScene extends Phaser.Scene {
     if (!this.anims.exists("andar")) {
       this.anims.create({
         key: "andar",
-        frames: [1, 2, 3, 4, 5].map((i) => ({ key: `marcador_andando_${i}` })),
-        frameRate: 8,
+        frames: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ key: `menino_andando_${i}` })),
+        frameRate: 10,
         repeat: -1,
+      });
+      this.anims.create({
+        key: "sentar",
+        frames: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ key: `menino_sentando_${i}` })),
+        frameRate: 7,
+        repeat: 0,
+      });
+      this.anims.create({
+        key: "olhar",
+        frames: [1, 2, 3, 4, 5, 6].map((i) => ({ key: `menino_olhando_${i}` })),
+        frameRate: 6,
+        repeat: 0,
       });
     }
 
@@ -74,8 +104,8 @@ class CenaScene extends Phaser.Scene {
       return;
     }
 
-    this.stickerCount = 0;
-    this.time.addEvent({ delay: 1800, repeat: 3, callback: () => this.sticker() });
+    // O menino entra pela esquerda, anda até o meio, senta e olha para o alto.
+    this.time.delayedCall(300, () => this.boy());
     this.timeline();
   }
 
@@ -84,23 +114,26 @@ class CenaScene extends Phaser.Scene {
     return (hFrac * this.H) / obj.height;
   }
 
-  // Adesivo: entra com escala, anda pelo caminho e some à direita.
-  sticker() {
+  // Menino: entra com escala, anda pelo caminho até o meio, senta e olha para o alto.
+  // Fica nessa pose até o fim da cena.
+  boy() {
     const y = this.L.path * this.H;
-    const s = this.add.sprite(-0.05 * this.W, y, "marcador_andando_1").setOrigin(0.5, 1);
-    const target = this.scaleFor(s, this.L.stickerH);
-    s.setScale(0);
-    s.play("andar");
-    this.tweens.add({ targets: s, scale: target, duration: 350, ease: "Back.easeOut" });
+    const b = this.add.sprite(-0.05 * this.W, y, "menino_andando_1").setOrigin(0.5, 1);
+    const target = this.scaleFor(b, this.L.stickerH);
+    b.setScale(0);
+    b.play("andar");
+    this.tweens.add({ targets: b, scale: target, duration: 350, ease: "Back.easeOut" });
     this.tweens.add({
-      targets: s,
-      x: 1.05 * this.W,
+      targets: b,
+      x: 0.5 * this.W,
       delay: 350,
-      duration: 4200,
+      duration: 2600,
       ease: "Linear",
-      onComplete: () => s.destroy(),
+      onComplete: () => {
+        b.play("sentar");
+        b.once("animationcomplete", () => b.play("olhar"));
+      },
     });
-    this.stickerCount += 1;
   }
 
   // Troca a textura de um personagem mantendo a altura de tela dele.
@@ -176,26 +209,39 @@ class CenaScene extends Phaser.Scene {
       this.swap(this.sj, "sj_escudo", L.sjH);
     });
 
-    // 5,0 s: o dragão é vencido e cai na lua.
+    // 5,0 s: o dragão é vencido, enrola-se sobre São Jorge, e a cena fica na pose final.
     this.time.delayedCall(5000, () => {
-      this.dragon.setFlipX(false);
-      this.swap(this.dragon, "dragao_derrotado", L.dragH);
-      this.dragon.y = moon.y + moon.r * 0.35;
-      this.swap(this.sj, "sj_em_pe", L.sjH);
-      this.burst(this.dragon.x, this.dragon.y);
+      this.placeFinal(this.sj, this.dragon);
+      this.burst(moon.x, moon.y);
     });
 
     // Fim da sequência: congela tudo.
     this.time.delayedCall(END_MS, () => this.freeze());
   }
 
-  // Pose final: São Jorge de pé e o dragão vencido na lua, sem animação.
-  finalState() {
+  // Pose final, como na composição principal: São Jorge sentado na lua e o dragão
+  // enrolado sobre ele. Sem animação.
+  placeFinal(sj, dragon) {
     const { moon: m, L, H } = this;
-    this.sj = this.add.image(m.x - m.r * 0.45, m.y + m.r * 0.75, "sj_em_pe").setOrigin(0.5, 1);
-    this.sj.setScale((L.sjH * H) / this.sj.height);
-    this.dragon = this.add.image(m.x + m.r * 0.55, m.y + m.r * 0.35, "dragao_derrotado");
-    this.dragon.setScale((L.dragH * H) / this.dragon.height);
+    sj.setTexture("sj_sentado").setOrigin(0.5, 1);
+    sj.setPosition(m.x - m.r * 0.3, m.y + m.r * 0.7);
+    sj.setScale((L.sjH * H) / sj.height);
+    dragon.setTexture("dragao_enrolado").setOrigin(0.5, 1);
+    dragon.setPosition(m.x + m.r * 0.35, m.y + m.r * 0.75);
+    dragon.setScale((L.dragH * H) / dragon.height);
+    dragon.clearTint();
+    dragon.setFlipX(false);
+  }
+
+  // Pose final em uma cena nova (inclui quando a cena é redesenhada depois de congelar).
+  finalState() {
+    this.sj = this.add.image(0, 0, "sj_sentado");
+    this.dragon = this.add.image(0, 0, "dragao_enrolado");
+    this.placeFinal(this.sj, this.dragon);
+    // O menino fica sentado e olhando para cima, na mesma escala da caminhada.
+    const ref = this.textures.get("menino_andando_1").getSourceImage().height;
+    const boy = this.add.image(0.5 * this.W, this.L.path * this.H, "menino_olhando_6").setOrigin(0.5, 1);
+    boy.setScale((this.L.stickerH * this.H) / ref);
     this.game.registry.set("congelada", true);
     document.dispatchEvent(new CustomEvent("cena:congelar"));
   }
