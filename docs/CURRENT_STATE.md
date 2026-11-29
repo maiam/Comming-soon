@@ -35,3 +35,9 @@
 - `public/sprites/`: São Jorge e dragão em PNG transparente (folhas 10 e 11). Marcadores de caminhada no lugar do menino.
 - Ao congelar, `main.js` para as estrelas e a deriva da cena (evento `cena:congelar`).
 - Não há cena com reduced-motion: o Phaser não é carregado.
+
+## Tela de compra
+
+- Entra com fade quando o menino sai da cena (evento `cena:menino-saiu`). Com reduced-motion, entra junto com a cena.
+- Imagens: `public/cta.webp` (horizontal, 1672 x 941) e `public/cta-vertical.webp` (vertical, 1024 x 1536).
+- Botão: área sobre a pílula, medida em percentual de cada imagem. Abre https://www.record.com.br/products/o-cavaleiro-da-lua em nova aba.

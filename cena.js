@@ -139,7 +139,11 @@ class CenaScene extends Phaser.Scene {
         x: 1.1 * this.W,
         duration: 4200,
         ease: "Linear",
-        onComplete: () => b.destroy(),
+        onComplete: () => {
+          b.destroy();
+          // Menino saiu: a tela de compra aparece (main.js).
+          document.dispatchEvent(new CustomEvent("cena:menino-saiu"));
+        },
       });
     });
   }

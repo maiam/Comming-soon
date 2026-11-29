@@ -160,12 +160,20 @@ window.addEventListener("scroll", () => {
 // Cena (depois de 5 s): duas camadas em paralaxe, que se movem sozinhas e também
 // seguem o ponteiro. O fundo (cena) anda devagar; as estrelas, à frente, andam mais.
 const SCENE_DELAY_MS = 5000;
+// Tela de compra: aparece quando o menino sai da cena (cena.js dispara o evento).
+// Com reduced-motion não há personagens, então a tela aparece junto com a cena.
+document.addEventListener("cena:menino-saiu", () => {
+  document.body.classList.add("ad-on");
+});
+
 setTimeout(async () => {
   document.body.classList.add("scene-on");
   // Phaser só é carregado aqui, para não pesar na abertura. Com reduced-motion, sem personagens animados.
   if (!reduceMotion) {
     const { startCena } = await import("./cena.js");
     startCena(document.querySelector(".game"));
+  } else {
+    document.body.classList.add("ad-on");
   }
 }, SCENE_DELAY_MS);
 

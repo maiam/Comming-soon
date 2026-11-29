@@ -97,4 +97,4 @@ Depois da aprovação deste documento: recorte das poses (PNG transparente), med
 4. O menino se levanta e sai andando pela direita.
 5. A cena congela, só com a lua. Duração total: cerca de 15 segundos.
 
-Pendente: a tela "Garanta seu exemplar" (versões vertical e horizontal), que entra quando o menino sai, com botão para https://www.record.com.br/products/o-cavaleiro-da-lua. Aguarda os arquivos das imagens.
+Tela de compra: quando o menino sai, entra a tela "Garanta seu exemplar" (`public/cta.webp` e `cta-vertical.webp`), com fade. O botão é a área sobre a pílula e abre https://www.record.com.br/products/o-cavaleiro-da-lua em nova aba. Com reduced-motion, a tela aparece junto com a cena.

@@ -3,6 +3,7 @@
 ## Não publicado
 
 ### Adicionado
+- Tela de compra "Garanta seu exemplar": entra quando o menino sai da cena, com botão para a página do livro na Record (`index.html`, `style.css`, `main.js`, `cena.js`).
 - Cena do duelo na lua com Phaser (WIP): adesivos no caminho, dragão voando, duelo com São Jorge, dragão vencido e cena congelada no fim (`cena.js`, `public/sprites/`).
 - Efeito de cursor: pontos coralinos deixados onde o mouse passa, e frase escondida que aparece ao passar sobre o contador (`main.js`, `style.css`, `index.html`). Com `prefers-reduced-motion`, o rastro é desligado e a frase continua, sem transição.
 - `.gitignore` ignora `.superpowers/`, usado pelo brainstorm visual companion.
