@@ -42,28 +42,75 @@ body {
   justify-content: center;
 }
 
-/* Contêiner da imagem. Proporção fixa, para as posições percentuais baterem. */
-.hero {
+/* Quadro de proporção fixa. Abertura, cena e estrelas ocupam o mesmo quadro,
+   então as posições percentuais da pílula batem em qualquer largura. */
+.frame {
   position: relative;
   width: 100%;
   max-width: 1672px;
   aspect-ratio: 1672 / 941;
-  container-type: inline-size;
-  overflow: hidden; /* a camada de estrelas faz paralaxe e não pode vazar */
 }
 
-.hero img {
+.hero,
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden; /* a cena faz paralaxe e não pode vazar do quadro */
+}
+
+.hero {
+  container-type: inline-size;
+}
+
+.hero img,
+.scene img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Estrelas (canvas) sobre a imagem. Sem eventos: o mouse é lido por main.js. */
+/* Cena: entra depois de 5 s com fade. Fica um pouco maior que o quadro
+   para o paralaxe ter margem sem mostrar as bordas. */
+.scene {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.scene img {
+  transform: scale(1.06);
+}
+
+body.scene-on .scene {
+  opacity: 1;
+}
+
+body.scene-on .hero {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+/* Camada do Phaser (personagens da cena), acima das estrelas. */
+.game {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Estrelas (canvas) sobre as imagens. Sem eventos: o toque e o mouse são lidos por main.js. */
 .sparkles {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -76,6 +123,7 @@ body {
   width: 34.21%;
   height: 11.05%;
   border-radius: 999px;
+  z-index: 2; /* acima das estrelas */
 }
 
 /* Rótulo que cobre o "EM BREVE" da imagem. Fundo sólido, com as cores do vidro
@@ -122,7 +170,7 @@ body {
 
 /* Vertical (celular em pé): imagem 1024 x 1536, pílula em outra posição e contador maior. */
 @media (orientation: portrait) {
-  .hero {
+  .frame {
     aspect-ratio: 1024 / 1536;
     max-width: 560px;
   }

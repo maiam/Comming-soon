@@ -64,6 +64,20 @@
 
 **Acesso (superada):** esta nota vale só para a versão anterior ao celular. Com mouse, o contador aparece no hover. Em toque, aparece por 4 segundos ao tocar na pílula (ver "Celular sem mouse" acima).
 
+## Cena com paralaxe após 5 segundos
+
+**Decisão:** 5 s depois da carga, a abertura (com a pílula) faz fade e a cena entra, com fade de 1 s. A cena tem duas camadas em paralaxe: o fundo (a própria imagem da cena) anda devagar, e as estrelas, à frente, andam mais. Os dois se movem sozinhos e também seguem o ponteiro (mouse ou toque).
+
+**Decisões tomadas por mim, para revisão:**
+- A troca é só de ida. Não volta para a abertura.
+- A cena não tem contador nem pílula. Ela substitui a abertura.
+- As estrelas ficam sobre as duas telas, com as mesmas posições.
+- Com `reduced-motion`, a troca acontece com fade, mas a cena fica estática. Não há deriva nem reação ao ponteiro.
+
+**Estrutura:** abertura, cena e estrelas ficam dentro de um mesmo `.frame` de proporção fixa. Assim, a posição da pílula continua valendo, e as duas telas têm o mesmo tamanho.
+
+**Limitação:** a cena é uma imagem achatada. O paralaxe mexe a imagem inteira, então não há separação real de profundidade. Para isso, seria preciso o cutout por camadas (ver `docs/NEXT_STEPS.md`).
+
 ## Celular sem mouse: toque e vida automática
 
 **Decisão (aprovada):** em celular, (A) as estrelas piscam o tempo todo, reagem ao toque e têm paralaxe leve na rolagem; (B) tocar na pílula mostra o contador por 4 segundos e depois volta o "EM BREVE". A inclinação do aparelho (C) ficou de fora.

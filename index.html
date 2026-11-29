@@ -12,29 +12,46 @@
   </head>
   <body>
     <main class="stage">
-      <div class="hero">
-        <picture>
-          <source
-            media="(orientation: portrait)"
-            srcset="/hero-vertical.webp"
-            width="1024"
-            height="1536"
-          />
-          <img
-            src="/hero.webp"
-            width="1672"
-            height="941"
-            alt="O cavaleiro da lua. Em breve. Lançamento do livro"
-          />
-        </picture>
-        <!-- Estrelas que piscam e reagem ao mouse (desenhadas por main.js). -->
-        <canvas class="sparkles" aria-hidden="true"></canvas>
-        <!-- Área da pílula "EM BREVE" da imagem. Ao passar o mouse, mostra o contador. -->
-        <div class="hero-pill">
-          <div class="face">
-            <span class="countdown" data-countdown>--d --h --m --s</span>
+      <!-- Quadro de proporção fixa: a imagem de abertura, a cena e as estrelas ficam sobrepostos. -->
+      <div class="frame">
+        <div class="hero">
+          <picture>
+            <source
+              media="(orientation: portrait)"
+              srcset="/hero-vertical.webp"
+              width="1024"
+              height="1536"
+            />
+            <img
+              src="/hero.webp"
+              width="1672"
+              height="941"
+              alt="O cavaleiro da lua. Em breve. Lançamento do livro"
+            />
+          </picture>
+          <!-- Área da pílula "EM BREVE" da imagem. Ao passar o mouse ou tocar, mostra o contador. -->
+          <div class="hero-pill">
+            <div class="face">
+              <span class="countdown" data-countdown>--d --h --m --s</span>
+            </div>
           </div>
         </div>
+        <!-- Cena que substitui a abertura após 5 segundos (main.js adiciona body.scene-on). -->
+        <div class="scene" aria-hidden="true">
+          <picture>
+            <source
+              media="(orientation: portrait)"
+              srcset="/scene-vertical.webp"
+              width="1024"
+              height="1536"
+            />
+            <img src="/scene.webp" width="1672" height="941" alt="" />
+          </picture>
+        </div>
+        <!-- Estrelas por cima das duas imagens (desenhadas por main.js). -->
+        <canvas class="sparkles" aria-hidden="true"></canvas>
+        <!-- Phaser: personagens da cena (cena.js), criado depois dos 5 s. -->
+        <div class="game" aria-hidden="true"></div>
       </div>
     </main>
 
